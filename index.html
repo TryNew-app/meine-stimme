@@ -20,7 +20,8 @@ main{max-width:1100px;margin:16px auto;padding:0 16px}
 #blatt{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 6px #0001}
 #blatt svg{display:block;width:100%;height:auto}
 #titel{font-size:17px;font-weight:600;margin:4px 6px 8px}
-.note{cursor:pointer}
+.klick{fill:transparent;cursor:pointer}
+.balken{fill:#4a90e2;opacity:.2;pointer-events:none}
 .note.spielt{fill:#d2451e;stroke:#d2451e}
 </style></head><body>
 <header>
@@ -32,7 +33,7 @@ main{max-width:1100px;margin:16px auto;padding:0 16px}
  <label><input id="schleife" type="checkbox"> Wiederholen: Takt</label>
  <input id="von" type="number" min="0"> bis <input id="bis" type="number" min="0">
  <span>Takt <b id="takt"></b></span>
- <label><input id="vorz" type="checkbox" checked> Vorzählen</label>
+ <label><input id="vorz" type="checkbox"> Vorzählen</label>
  <label class="knopf">Andere Datei öffnen<input id="datei" type="file" accept=".musicxml,.xml,.mxl" hidden></label>
 </div>
 <div class="zeile" id="stimmen"></div>
@@ -184,12 +185,14 @@ function zeichne(){
   }
   const zeilen=[[]]; let summe=0;
   for(const T of spalten){ if(summe+T.breite>W-kopf&&zeilen.at(-1).length){zeilen.push([]);summe=0} zeilen.at(-1).push(T);summe+=T.breite }
-  S.marken=[];
+  S.marken=[];S.lagen=[];S.balken=null;
   zeilen.forEach((zeile,zi)=>{
     const verse=i=>Math.max(1,...zeile.flatMap(T=>(S.parts[i].measures[T.mi]?.noten||[]).flatMap(n=>n.lyrics.map(l=>l.v))));
     let h=34; const oben={};
     for(const i of sicht){oben[i]=h; h+=4*G+38+verse(i)*16+16}
     const svg=el(box,'svg',{viewBox:`0 0 ${W} ${h}`,color:'#222',fill:'#222'});
+    const hoehe={};for(const i of sicht)hoehe[i]=[oben[i]-18,oben[i]+4*G+30+verse(i)*16];
+    const flaechen=[];
     const natur=zeile.reduce((a,T)=>a+T.breite,0);
     const f=(zi===zeilen.length-1&&natur<(W-kopf)*.65)?1:(W-kopf-2)/natur;
     const linie=(x1,y1,x2,y2,w=1)=>el(svg,'line',{x1,y1,x2,y2,stroke:'#222','stroke-width':w});
@@ -209,15 +212,17 @@ function zeichne(){
     for(const T of zeile){
       const tw=T.breite*f, X={}; let xx=x+12*f;
       T.zeiten.forEach((z,k)=>{X[z]=xx+5;xx+=T.w[k]*f});
+      if(!T.pause){S.lagen[T.mi]={svg,hoehe,punkte:T.zeiten.map(z=>[z,X[z]]),ende:x+tw+8};flaechen.push([x,tw,T.mi])}
       el(svg,'text',{x:x+2,y:y0-20,'font-size':11,fill:'#888'},S.takte[T.mi].nr);
       const info=S.takte[T.mi];
       if(T.pause){
+        for(let k=0;k<T.pause;k++)S.lagen[T.mi+k]={svg,hoehe,punkte:[[0,x+14+(tw-28)*k/T.pause]],ende:x+14+(tw-28)*(k+1)/T.pause};
+        flaechen.push([x,tw,T.mi]);
         for(const i of sicht){
           const y=oben[i], g=el(svg,'g',{class:'note'}), a=x+14, b=x+tw-14;
           el(g,'rect',{x:a,y:y+2*G-3,width:b-a,height:6});
           el(g,'path',{d:`M${a} ${y+G}v${2*G}M${b} ${y+G}v${2*G}`,stroke:'currentColor','stroke-width':1.6});
           el(g,'text',{x:(a+b)/2,y:y-4,'text-anchor':'middle','font-size':15,'font-weight':700},T.pause);
-          g.onclick=()=>springe(T.mi,0);
           for(let k=0;k<T.pause;k++)S.marken.push({el:g,part:i,mi:T.mi+k,on:0,dur:S.takte[T.mi+k].len,zeile:svg});
           delete silben[i+'/1'];
         }
@@ -244,7 +249,6 @@ function zeichne(){
           for(const n of gr){
             const cx=X[n.on], ng=el(svg,'g',{class:'note'});
             const merk={el:ng,part:i,mi:T.mi,on:n.on,dur:n.dur}; S.marken.push(merk);
-            ng.onclick=()=>springe(T.mi,n.on);
             if(n.rest){
               const voll=n.ganz||(n.on===0&&n.dur>=S.takte[T.mi].len);
               const rx=voll?x+tw/2:cx;
@@ -302,6 +306,7 @@ function zeichne(){
       else if(T.mi===S.takte.length-1){linie(x-6,y0,x-6,y1);linie(x-1.5,y0,x-1.5,y1,3)}
       else linie(x,y0,x,y1);
     }
+    for(const [fx,fw,mi] of flaechen)el(svg,'rect',{class:'klick',x:fx,y:0,width:fw,height:h}).onclick=()=>springe(mi);
     for(const k in offen){const a=offen[k];const s=a.hoch?1:-1;el(svg,'path',{d:`M${a.x} ${a.y+s*7}q14 ${s*9} 30 ${s*4}`,fill:'none',stroke:'#222'})}
   });
 }
@@ -356,10 +361,10 @@ function audio(){
   if(aus.length!==S.parts.length){aus=S.parts.map(()=>{const g=ac.createGain();g.connect(S.comp);return g});pegel()}
 }
 const wellen={};
-const KLANG={stimme:[0,1,.45,.3,.15,.12,.06,.04],bass:[0,1,.5,.25,.12,.06],holz:[0,1,.2,.08,.03],
+const KLANG={klavier:[0,1,.55,.32,.2,.14,.08,.06,.04,.03,.02],bass:[0,1,.5,.25,.12,.06],holz:[0,1,.2,.08,.03],
   streicher:[0,1,.5,.33,.25,.2,.16,.14,.12],blech:[0,1,.8,.6,.45,.3,.2,.1],pauke:[0,1,.3,.1]};
 function art(p){
-  if(p.chor)return 'stimme';
+  if(p.chor)return 'klavier';
   return /Tromb|Tromp|Corno|Horn/i.test(p.roh)?'blech':/Timp|Pauk/i.test(p.roh)?'pauke':/Flaut|Fl[öo]te|Obo/i.test(p.roh)?'holz':/Violin|Viola/i.test(p.roh)?'streicher':'bass';
 }
 function ton(midi,wann,dauer,ziel,art){
@@ -369,6 +374,18 @@ function ton(midi,wann,dauer,ziel,art){
   }
   const o=ac.createOscillator(),g=ac.createGain();
   o.setPeriodicWave(wellen[art]);o.frequency.value=440*2**((midi-69)/12);
+  if(art==='klavier'){ // harter Anschlag, dann ausklingen; der Klang wird dabei weicher
+    const f=ac.createBiquadFilter(),hz=o.frequency.value,ab=wann+Math.max(.08,dauer-.05);
+    f.type='lowpass';f.Q.value=.3;
+    f.frequency.setValueAtTime(Math.min(9000,hz*10),wann);f.frequency.setTargetAtTime(hz*3,wann,.35);
+    g.gain.setValueAtTime(0,wann);g.gain.linearRampToValueAtTime(.4,wann+.006);
+    g.gain.setTargetAtTime(.2,wann+.006,.12);
+    g.gain.setTargetAtTime(.06,wann+.3,.9);
+    g.gain.setTargetAtTime(0,ab,.05);
+    o.connect(f);f.connect(g);g.connect(ziel);o.start(wann);o.stop(ab+.4);
+    S.quellen.add(o);o.onended=()=>S.quellen.delete(o);
+    return;
+  }
   g.gain.setValueAtTime(0,wann);g.gain.linearRampToValueAtTime(.22,wann+.03);
   g.gain.setTargetAtTime(.15,wann+.05,.25);
   g.gain.setTargetAtTime(0,wann+Math.max(.06,dauer-.07),.025);
@@ -424,16 +441,34 @@ function markiere(){
   for(const e of document.querySelectorAll('.note.spielt'))if(!aktiv.has(e))e.classList.remove('spielt');
   for(const e of aktiv)e.classList.add('spielt');
   $('takt').textContent=S.takte[f.mi].nr;
-  if(zeile&&zeile!==letzteZeile){
+  zeigeBalken(f.mi,rel);
+  zeile=S.lagen[f.mi]?.svg;
+  if(spielt&&zeile&&zeile!==letzteZeile){
     letzteZeile=zeile;const r=zeile.getBoundingClientRect(),kopf=document.querySelector('header').offsetHeight;
     if(r.top<kopf||r.bottom>innerHeight)scrollBy({top:r.top-kopf-10,behavior:'smooth'});
   }
 }
+function zeigeBalken(mi,rel){
+  const l=S.lagen[mi];if(!l)return;
+  // Lage zwischen zwei Noten berechnen, damit der Balken gleichmäßig wandert
+  const p=[...l.punkte,[S.takte[mi].len,l.ende]];
+  let k=0;while(k<p.length-2&&rel>=p[k+1][0])k++;
+  const [t0,x0]=p[k],[t1,x1]=p[k+1];
+  const x=x0+(x1-x0)*Math.min(1,Math.max(0,(rel-t0)/((t1-t0)||1)));
+  const wahl=S.meine!=null&&l.hoehe[S.meine]?[S.meine]:Object.keys(l.hoehe).filter(i=>S.parts[i].chor);
+  const teile=wahl.length?wahl:Object.keys(l.hoehe);
+  const y0=Math.min(...teile.map(i=>l.hoehe[i][0])),y1=Math.max(...teile.map(i=>l.hoehe[i][1]));
+  if(!S.balken)S.balken=document.createElementNS(NS,'rect');
+  if(S.balken.parentNode!==l.svg)l.svg.prepend(S.balken);
+  for(const [a,v] of Object.entries({class:'balken',x:x-12,y:y0,width:24,height:y1-y0,rx:8}))S.balken.setAttribute(a,v);
+}
 function bild(){markiere();if(spielt)requestAnimationFrame(bild)}
-function springe(mi,on){
+function springe(mi){
   const lief=spielt;halt();baue();
-  const f=S.folge.find(f=>f.mi===mi);if(!f)return;
-  pos=f.start+on;markiere();if(lief)start(false);
+  let f=S.folge.find(f=>f.mi===mi);
+  if(!f){$('schleife').checked=false;baue();f=S.folge.find(f=>f.mi===mi)}
+  if(!f)return;
+  pos=f.start;letzteZeile=null;markiere();if(lief)start(false);
 }
 
 /* ---------- Bedienung ---------- */
@@ -457,7 +492,7 @@ function stimmen(){
     b.onclick=()=>{
       S.meine=S.meine===i?null:i;
       for(const k of chorIdx())S.laut[k]=S.meine==null?75:(k===S.meine?100:30);
-      stimmen();pegel();
+      stimmen();pegel();markiere();
     };
     regler(S.parts[i].name,b,S.laut[i],v=>S.laut[i]=v);
   }
@@ -481,7 +516,7 @@ function lade(xml,tempo){
   S.sicht=S.parts.map(p=>p.chor);S.meine=null;
   $('titel').textContent=S.titel;
   $('von').value=S.takte[0].nr;$('bis').value=S.takte.at(-1).nr;$('schleife').checked=false;$('tempo').value=100;
-  tempotext();stimmen();zeichne();baue();$('takt').textContent=S.takte[0].nr;scrollTo(0,0);
+  tempotext();stimmen();zeichne();baue();markiere();$('takt').textContent=S.takte[0].nr;scrollTo(0,0);
 }
 $('play').onclick=()=>{if(spielt){halt();markiere()}else start(true)};
 $('stop').onclick=()=>{halt();pos=0;markiere();scrollTo({top:0,behavior:'smooth'})};
