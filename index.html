@@ -6,7 +6,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f4f2ee;color:#222;font:15px system-ui,Segoe UI,sans-serif}
 header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;box-shadow:0 2px 8px #0001}
-.zeile{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:1100px;margin:0 auto}
+.zeile{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:1308px;margin:0 auto}
 .zeile+.zeile{margin-top:8px}
 h1{font-size:18px;margin:0 8px 0 0}
 button,.knopf{font:inherit;border:1px solid #bbb;background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer}
@@ -17,7 +17,17 @@ input[type=number]{width:58px;font:inherit;padding:5px}
 input[type=range]{width:110px;vertical-align:middle}
 .stimme{display:flex;align-items:center;gap:6px;background:#f4f2ee;border-radius:10px;padding:4px 8px 4px 4px}
 .stimme button{min-width:92px}
-main{max-width:1100px;margin:16px auto;padding:0 16px}
+main{max-width:1340px;margin:16px auto;padding:0 16px;display:flex;gap:16px;align-items:flex-start}
+.inhalt{flex:1;min-width:0}
+#stimmen{width:200px;flex:none;position:sticky;top:var(--kopf,80px);display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 6px #0001}
+#stimmen h2{font-size:15px;margin:0}
+#stimmen .stimme{flex-direction:column;align-items:stretch;padding:8px}
+#stimmen input[type=range]{width:100%;margin:0}
+#stimmen .begleitung{margin-top:12px}
+#stimmen .begleitung span{font-weight:600}
+.extra{font-size:13px}
+.kasten{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid #2456a6;background:#eef3fb;border-radius:10px;padding:4px 12px}
+@media(max-width:760px){main{flex-direction:column;align-items:stretch}#stimmen{width:auto;position:static}}
 #blatt{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 6px #0001}
 #blatt svg{display:block;width:100%;height:auto}
 #titel{font-size:17px;font-weight:600;margin:4px 6px 8px}
@@ -34,17 +44,16 @@ main{max-width:1100px;margin:16px auto;padding:0 16px}
  <select id="werk" aria-label="Stück"></select>
  <button id="play">▶ Start</button><button id="stop">■ Zum Anfang</button>
  <label>Tempo <input id="tempo" type="range" min="30" max="160" value="100" style="width:170px"> <b id="tempotext"></b></label>
+ <div class="kasten">
  <label><input id="schleife" type="checkbox"> Wiederholen: Takt</label>
  <input id="von" type="number" min="0"> bis <input id="bis" type="number" min="0">
+ </div>
  <span>Takt <b id="takt"></b></span>
- <label><input id="vorz" type="checkbox"> Vorzählen</label>
- <label>Klavier <select id="klavier"><option value="klavier">MuseScore</option><option value="salamander">Salamander</option></select></label>
  <label class="knopf">Andere Datei öffnen<input id="datei" type="file" accept=".musicxml,.xml,.mxl" hidden></label>
 </div>
-<div class="zeile" id="stimmen"></div>
 </header>
-<main><div id="klavierinfo" role="status"></div><div id="blatt"><div id="titel"></div><div id="noten"></div></div>
-<p class="quelle">Instrumente: <a href="klang/LIZENZ-MuseScore_General.md">MuseScore_General</a> (MIT-Lizenz) · Notenschrift: <a href="schrift/LIZENZ-Leland.txt">Leland</a> von MuseScore (Open Font License) · Zweiter Flügel: <a href="https://sfzinstruments.github.io/pianos/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a> von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>)</p></main>
+<main><aside id="stimmen" aria-label="Lautstärken"></aside><div class="inhalt"><div id="klavierinfo" role="status"></div><div id="blatt"><div id="titel"></div><div id="noten"></div></div>
+<p class="quelle">Instrumente: <a href="klang/LIZENZ-MuseScore_General.md">MuseScore_General</a> (MIT-Lizenz) · Notenschrift: <a href="schrift/LIZENZ-Leland.txt">Leland</a> von MuseScore (Open Font License) · Klavier: <a href="https://sfzinstruments.github.io/pianos/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a> von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>)</p></div></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -329,13 +338,14 @@ function zeichne(){
 
 /* ---------- Klänge: MuseScore_General (Ordner klang/) und wahlweise Salamander-Flügel ---------- */
 const SALAMANDER='https://tonejs.github.io/audio/salamander/';
-const LAUTHEIT={klavier:.09,salamander:.09,violine:.055,viola:.05,cello:.07,floete:.04,oboe:.04,fagott:.05,trompete:.035,pauke:.05,streicher:.05};
+const LAUTHEIT={salamander:.09,violine:.055,viola:.05,cello:.07,floete:.04,oboe:.04,fagott:.05,trompete:.035,pauke:.05};
 const SAMMLUNG={}, LADEN={};
 let klangListe=null;
-const klavierArt=()=>$('klavier').value;
 function art(p){
-  if(p.chor)return klavierArt();
-  return /Timp|Pauk/i.test(p.roh)?'pauke':'streicher'; // Begleitung: "Strings Fast" aus MuseScore
+  if(p.chor)return 'salamander';
+  const n=p.roh;
+  return /Tromb|Tromp/i.test(n)?'trompete':/Timp|Pauk/i.test(n)?'pauke':/Flaut|Fl[öo]te/i.test(n)?'floete':/Obo/i.test(n)?'oboe':
+    /Violin(?!c)/i.test(n)?'violine':/Viola/i.test(n)?'viola':/Cell|Continuo/i.test(n)?'cello':/Fag/i.test(n)?'fagott':'violine';
 }
 function lautheit(klang){ // mittlere Stärke des Anfangs, damit alle Instrumente ausgewogen sind
   const d=klang.getChannelData(0),n=Math.min(d.length,klang.sampleRate*.6|0);let q=0;
@@ -368,7 +378,7 @@ async function klaengeLaden(){
 function probe(name,midi,wann,dauer,ziel){
   const abstand=z=>z.lo!=null?(midi<z.lo?z.lo-midi:midi>z.hi?midi-z.hi:0):Math.abs(midi-z.stimm);
   const z=SAMMLUNG[name].reduce((a,b)=>abstand(b)<abstand(a)?b:a);
-  const o=ac.createBufferSource(),g=ac.createGain(),klavier=name==='klavier'||name==='salamander';
+  const o=ac.createBufferSource(),g=ac.createGain(),klavier=name==='salamander';
   const ab=wann+Math.max(.08,dauer-.04),los=klavier?.09:.07;
   o.buffer=z.klang;o.playbackRate.value=2**((midi-z.stimm)/12);
   if(z.schleife){o.loop=true;o.loopStart=z.schleife[0];o.loopEnd=z.schleife[1]}
@@ -441,20 +451,10 @@ function ton(midi,wann,dauer,ziel,name){
   o.connect(g);g.connect(ziel);o.start(wann);o.stop(wann+dauer+.15);
   S.quellen.add(o);o.onended=()=>S.quellen.delete(o);
 }
-function klick(wann,betont){
-  const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=betont?1500:1000;
-  g.gain.setValueAtTime(.18,wann);g.gain.exponentialRampToValueAtTime(.001,wann+.06);
-  o.connect(g);g.connect(ac.destination);o.start(wann);o.stop(wann+.07);S.quellen.add(o);
-}
-function start(vorzaehlen){
+function start(){
   audio();baue();S.quellen=S.quellen||new Set();
   if(pos>=S.laenge-.01)pos=0;
-  let t0=ac.currentTime+.1;
-  if(vorzaehlen&&$('vorz').checked){
-    const z=S.parts[0].measures[0].zeit, schlag=4/z[1];
-    for(let k=0;k<z[0];k++)klick(t0+k*schlag*sek(),k===0);
-    t0+=z[0]*schlag*sek();
-  }
+  const t0=ac.currentTime+.1;
   startZeit=t0;startPos=pos;spielt=true;
   naechste=ereig.findIndex(e=>e.t+e.dur>pos+.001);if(naechste<0)naechste=ereig.length;
   uhr=setInterval(plane,30);plane();$('play').textContent='❚❚ Pause';requestAnimationFrame(bild);
@@ -469,7 +469,7 @@ function plane(){
   if(jetzt()>=S.laenge){
     const wieder=$('schleife').checked;
     halt();pos=0;
-    if(wieder)setTimeout(()=>{if(!spielt)start(false)},350); else markiere();
+    if(wieder)setTimeout(()=>{if(!spielt)start()},350); else markiere();
   }
 }
 function halt(){
@@ -519,7 +519,7 @@ function springe(mi){
   let f=S.folge.find(f=>f.mi===mi);
   if(!f){$('schleife').checked=false;baue();f=S.folge.find(f=>f.mi===mi)}
   if(!f)return;
-  pos=f.start;letzteZeile=null;markiere();if(lief)start(false);
+  pos=f.start;letzteZeile=null;markiere();if(lief)start();
 }
 
 /* ---------- Bedienung ---------- */
@@ -530,9 +530,9 @@ function pegel(){
 const chorIdx=()=>S.parts.map((p,i)=>i).filter(i=>S.parts[i].chor);
 function stimmen(){
   const z=$('stimmen');z.textContent='';
-  const h=document.createElement('span');h.textContent='Meine Stimme:';z.append(h);
+  const h=document.createElement('h2');h.textContent='Meine Stimme';z.append(h);
   const regler=(text,knopf,wert,setze)=>{
-    const d=document.createElement('div');d.className='stimme';
+    const d=document.createElement('div');d.className=text==='Begleitung'?'stimme begleitung':'stimme';
     const r=document.createElement('input');r.type='range';r.min=0;r.max=100;r.value=wert;
     r.title='Lautstärke '+text;r.setAttribute('aria-label',r.title);
     r.oninput=()=>{setze(+r.value);pegel()};
@@ -552,13 +552,15 @@ function stimmen(){
   const name=document.createElement('span');name.textContent='Begleitung';
   regler('Begleitung',name,S.laut[beg[0]],v=>beg.forEach(i=>S.laut[i]=v));
   if(beg.length===1){
-    const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';
+    const l=document.createElement('label');l.className='extra';const c=document.createElement('input');c.type='checkbox';
     c.checked=S.sicht[beg[0]];c.onchange=()=>{S.sicht[beg[0]]=c.checked;zeichne();markiere()};
     l.append(c,' Noten der Begleitung zeigen');z.append(l);
   }
 }
+const kopfhoehe=()=>document.documentElement.style.setProperty('--kopf',document.querySelector('header').offsetHeight+12+'px');
+addEventListener('resize',kopfhoehe);
 function tempotext(){$('tempotext').textContent=`♩ = ${Math.round(bpm())} (${$('tempo').value} %)`}
-function neuStart(){const lief=spielt;halt();baue();if(lief)start(false)}
+function neuStart(){const lief=spielt;halt();baue();if(lief)start()}
 function lade(xml,tempo){
   const neu=lies(xml);if(tempo)neu.tempo=tempo;
   if(S){halt()}
@@ -567,17 +569,17 @@ function lade(xml,tempo){
   S.sicht=S.parts.map(p=>p.chor);S.meine=null;
   $('titel').textContent=S.titel;
   $('von').value=S.takte[0].nr;$('bis').value=S.takte.at(-1).nr;$('schleife').checked=false;$('tempo').value=100;
-  tempotext();stimmen();zeichne();baue();markiere();$('takt').textContent=S.takte[0].nr;scrollTo(0,0);
+  tempotext();stimmen();kopfhoehe();zeichne();baue();markiere();$('takt').textContent=S.takte[0].nr;scrollTo(0,0);
 }
 let wartet=false;
 $('play').onclick=async()=>{
   if(spielt){halt();markiere();return}
   if(wartet)return;
   wartet=true;audio();const stueck=S;await klaengeLaden();wartet=false;
-  if(S===stueck)start(true);
+  if(S===stueck)start();
 };
 $('stop').onclick=()=>{halt();pos=0;markiere();scrollTo({top:0,behavior:'smooth'})};
-$('tempo').oninput=()=>{if(spielt){const p=jetzt();halt();pos=p;tempotext();start(false)}else tempotext()};
+$('tempo').oninput=()=>{if(spielt){const p=jetzt();halt();pos=p;tempotext();start()}else tempotext()};
 for(const id of ['schleife','von','bis'])$(id).onchange=()=>{if(id!=='schleife')$('schleife').checked=true;halt();pos=0;baue();markiere()};
 $('datei').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{lade(await oeffne(f))}catch(x){alert('Die Datei konnte nicht gelesen werden. '+x.message)}e.target.value=''};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.type!=='number'){e.preventDefault();e.target.blur?.();$('play').click()}});
@@ -594,10 +596,6 @@ async function waehle(i){
 STUECKE.forEach((st,i)=>$('werk').add(new Option(st.titel,i)));
 $('werk').onchange=e=>{e.target.blur();waehle(+e.target.value)};
 let zuletzt=0;try{zuletzt=+localStorage.getItem('stueck')||0}catch(e){}
-try{$('klavier').value=localStorage.getItem('klavier')||'klavier'}catch(e){}
-if(!$('klavier').value)$('klavier').value='klavier';
-$('klavier').onchange=async e=>{e.target.blur();try{localStorage.setItem('klavier',klavierArt())}catch(x){}
-  const lief=spielt;halt();await klaengeLaden();if(lief)start(false)};
 // erst die Notenschrift laden, dann zeichnen
 document.fonts.load('32px Leland').finally(async()=>{await waehle(STUECKE[zuletzt]?zuletzt:0);if(S)klaengeLaden()});
 </script></body></html>
