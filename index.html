@@ -2,6 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Meine Stimme</title>
 <style>
+@font-face{font-family:Leland;src:url(schrift/Leland.otf)}
 *{box-sizing:border-box}
 body{margin:0;background:#f4f2ee;color:#222;font:15px system-ui,Segoe UI,sans-serif}
 header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;box-shadow:0 2px 8px #0001}
@@ -24,6 +25,7 @@ main{max-width:1100px;margin:16px auto;padding:0 16px}
 #klavierinfo:not(:empty){margin-bottom:10px}
 .klick{fill:transparent;cursor:pointer}
 .balken{fill:#4a90e2;opacity:.2;pointer-events:none}
+.note.spielt text{stroke:none}
 .note.spielt{fill:#d2451e;stroke:#d2451e}
 </style></head><body>
 <header>
@@ -36,12 +38,13 @@ main{max-width:1100px;margin:16px auto;padding:0 16px}
  <input id="von" type="number" min="0"> bis <input id="bis" type="number" min="0">
  <span>Takt <b id="takt"></b></span>
  <label><input id="vorz" type="checkbox"> Vorzählen</label>
+ <label>Klavier <select id="klavier"><option value="klavier">MuseScore</option><option value="salamander">Salamander</option></select></label>
  <label class="knopf">Andere Datei öffnen<input id="datei" type="file" accept=".musicxml,.xml,.mxl" hidden></label>
 </div>
 <div class="zeile" id="stimmen"></div>
 </header>
 <main><div id="klavierinfo" role="status"></div><div id="blatt"><div id="titel"></div><div id="noten"></div></div>
-<p class="quelle">Klavierklang: <a href="https://sfzinstruments.github.io/pianos/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a> von Alexander Holm, Lizenz <a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a></p></main>
+<p class="quelle">Instrumente: <a href="klang/LIZENZ-MuseScore_General.md">MuseScore_General</a> (MIT-Lizenz) · Notenschrift: <a href="schrift/LIZENZ-Leland.txt">Leland</a> von MuseScore (Open Font License) · Zweiter Flügel: <a href="https://sfzinstruments.github.io/pianos/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a> von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>)</p></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -138,24 +141,14 @@ const mess=document.createElement('canvas').getContext('2d');
 const breite=s=>{mess.font='13px Georgia';return mess.measureText(s).width};
 const G=8; // Abstand der Notenlinien
 const grund=c=>c.sign==='F'?18:(30+7*c.okt); // unterste Linie
+// Zeichen aus der MuseScore-Notenschrift Leland (1 em = 4 Linienabstände)
+function glyph(g,code,x,y,mitte){return el(g,'text',{x,y,'font-family':'Leland','font-size':4*G,'text-anchor':mitte===false?'start':'middle'},String.fromCodePoint(code))}
 function schluessel(svg,c,x,y){
-  const g=el(svg,'g',{fill:'none',stroke:'#222','stroke-width':1.7,'stroke-linecap':'round'});
-  if(c.sign==='F'){
-    el(g,'path',{d:`M${x+2} ${y+30}C${x+16} ${y+23} ${x+20} ${y+14} ${x+18} ${y+7}C${x+16} ${y-2} ${x+3} ${y-1} ${x+3} ${y+9}`,'stroke-width':2.4});
-    for(const [cx,cy,r] of [[x+5,y+9,2.8],[x+24,y+4,1.7],[x+24,y+12,1.7]])el(g,'circle',{cx,cy,r,fill:'#222',stroke:'none'});
-  }else{
-    el(g,'path',{d:`M${x+11} ${y+25}C${x+6} ${y+23} ${x+7} ${y+15} ${x+13} ${y+15}C${x+21} ${y+15} ${x+22} ${y+32} ${x+11} ${y+32}C${x} ${y+32} ${x-1} ${y+19} ${x+7} ${y+12}C${x+14} ${y+5} ${x+19} ${y+1} ${x+18} ${y-6}C${x+17} ${y-14} ${x+9} ${y-10} ${x+9} ${y-1}L${x+15} ${y+39}C${x+16} ${y+47} ${x+6} ${y+47} ${x+5} ${y+41}`});
-    el(g,'circle',{cx:x+7,cy:y+41,r:2.5,fill:'#222',stroke:'none'});
-    if(c.okt<0)el(svg,'text',{x:x+11,y:y+57,'font-size':12,'text-anchor':'middle'},'8');
-  }
+  if(c.sign==='F')glyph(svg,0xE062,x,y+G,false);
+  else glyph(svg,c.okt<0?0xE052:0xE050,x,y+3*G,false);
 }
-function vorzeichen(g,art,x,y){
-  const p={fill:'none',stroke:'currentColor','stroke-width':1.2};
-  if(art==='sharp'){el(g,'path',{...p,d:`M${x-2} ${y-10}V${y+11}M${x+2} ${y-11}V${y+10}`});el(g,'path',{...p,'stroke-width':2.4,d:`M${x-4.5} ${y-2}L${x+4.5} ${y-5}M${x-4.5} ${y+5}L${x+4.5} ${y+2}`})}
-  else if(art==='flat')el(g,'path',{...p,'stroke-width':1.4,d:`M${x-3} ${y-13}V${y+5}C${x+6} ${y} ${x+5} ${y-7} ${x-3} ${y-1}`});
-  else if(art==='natural'){el(g,'path',{...p,d:`M${x-2.5} ${y-11}V${y+5}M${x+2.5} ${y-5}V${y+11}`});el(g,'path',{...p,'stroke-width':2.2,d:`M${x-2.5} ${y-3}L${x+2.5} ${y-5}M${x-2.5} ${y+5}L${x+2.5} ${y+3}`})}
-  else el(g,'text',{x,y:y+4,'text-anchor':'middle','font-size':13},art==='double-sharp'?'×':'♭♭');
-}
+const VZ={sharp:0xE262,flat:0xE260,natural:0xE261,'double-sharp':0xE263,'flat-flat':0xE264};
+function vorzeichen(g,art,x,y){glyph(g,VZ[art]||VZ.natural,x,y)}
 const KREUZ=[38,35,39,36,33,37,34], BE=[34,37,33,36,32,35,31];
 function zeichne(){
   const box=$('noten'); box.textContent='';
@@ -208,7 +201,7 @@ function zeichne(){
       schluessel(svg,c,57,y);
       const liste=M.fifths>0?KREUZ:BE, versch=c.sign==='F'?-14:c.okt*7;
       for(let k=0;k<Math.abs(M.fifths);k++)vorzeichen(svg,M.fifths>0?'sharp':'flat',86+k*9,y+4*G-(liste[k]+versch-grund(c))*G/2);
-      if(zi===0){const xz=kopf-2;el(svg,'text',{x:xz,y:y+14,'font-size':20,'font-weight':700,'text-anchor':'middle'},M.zeit[0]);el(svg,'text',{x:xz,y:y+30,'font-size':20,'font-weight':700,'text-anchor':'middle'},M.zeit[1])}
+      if(zi===0){const xz=kopf-7, ziffern=(z,yy)=>glyph(svg,0,xz,yy).textContent=[...String(z)].map(d=>String.fromCodePoint(0xE080+ +d)).join('');ziffern(M.zeit[0],y+G);ziffern(M.zeit[1],y+3*G)}
     }
     const y0=oben[sicht[0]], y1=oben[sicht.at(-1)]+4*G;
     linie(52,y0,52,y1,2);
@@ -264,11 +257,9 @@ function zeichne(){
             if(n.rest){
               const voll=n.ganz||(n.on===0&&n.dur>=S.takte[T.mi].len);
               const rx=voll?x+tw/2:cx;
-              if(voll||n.type==='whole'||n.type==='half')el(ng,'rect',{x:rx-6,y:voll||n.type==='whole'?y+G:y+2*G-4,width:12,height:4});
-              else if(n.type==='quarter')el(ng,'path',{d:`M${cx-2} ${y+6}l6 8l-5 6l5 6c-7-2-8 3-3 7c-10-4-8-11 0-10l-6-8l5-6z`});
-              else{const f=n.type==='eighth'?1:n.type==='16th'?2:3;
-                for(let k=0;k<f;k++){el(ng,'circle',{cx:cx-3-k*2,cy:y+13+k*7,r:2.3});el(ng,'path',{d:`M${cx-3-k*2} ${y+15+k*7}q5 2 ${8+k} -3`,fill:'none',stroke:'currentColor','stroke-width':1.4})}
-                el(ng,'path',{d:`M${cx+5} ${y+12}L${cx-1-f*2} ${y+20+f*7}`,stroke:'currentColor','stroke-width':1.4})}
+              const art=voll?'whole':n.type;
+              const code={whole:0xE4E3,half:0xE4E4,quarter:0xE4E5,eighth:0xE4E6,'16th':0xE4E7,'32nd':0xE4E8,'64th':0xE4E9}[art]||0xE4E5;
+              glyph(ng,code,rx,art==='whole'?y+G:y+2*G);
               if(!voll)for(let k=0;k<n.dots;k++)el(ng,'circle',{cx:cx+9+k*5,cy:y+12,r:1.8});
               merk.x=rx;merk.zeile=svg;
               delete laeuft[i+'/1'];delete laeuft[i+'/2'];
@@ -277,15 +268,15 @@ function zeichne(){
             const cy=py(n), pos=n.dia-grund(n.clef), leer=n.type==='half'||n.type==='whole';
             for(let q=-2;q>=pos;q-=2)el(ng,'line',{x1:cx-9,x2:cx+9,y1:y+4*G-q*G/2,y2:y+4*G-q*G/2,stroke:'#222','stroke-width':.8});
             for(let q=10;q<=pos;q+=2)el(ng,'line',{x1:cx-9,x2:cx+9,y1:y+4*G-q*G/2,y2:y+4*G-q*G/2,stroke:'#222','stroke-width':.8});
-            el(ng,'ellipse',{cx,cy,rx:5.4,ry:3.9,transform:`rotate(-20 ${cx} ${cy})`,fill:leer?'none':'currentColor',stroke:'currentColor','stroke-width':leer?1.8:.5});
+            glyph(ng,n.type==='whole'?0xE0A2:n.type==='half'?0xE0A3:0xE0A4,cx,cy);
             el(ng,'rect',{x:cx-9,y:cy-7,width:18,height:14,fill:'transparent',stroke:'none'});
-            const sx=hoch?cx+4.8:cx-4.8, se=balken?bY:cy+(hoch?-28:28);
+            const sx=hoch?cx+4.3:cx-4.3, se=balken?bY:cy+(hoch?-28:28);
             if(n.type!=='whole')el(ng,'line',{x1:sx,y1:cy,x2:sx,y2:se,stroke:'currentColor','stroke-width':1.3});
-            const fahnen=n.type==='eighth'?1:n.type==='16th'?2:n.type==='32nd'?3:0;
-            if(!balken)for(let k=0;k<fahnen;k++){const s=hoch?1:-1,a=se+s*k*7;el(ng,'path',{d:`M${sx} ${a}c1 ${s*7} 10 ${s*8} 7 ${s*18}c1 ${-s*9} -4 ${-s*10} -7 ${-s*11}z`})}
+            const fahne={eighth:0xE240,'16th':0xE242,'32nd':0xE244,'64th':0xE246}[n.type];
+            if(!balken&&fahne)glyph(ng,fahne+(hoch?0:1),sx-.6,se,false);
             if(n.acc)vorzeichen(ng,n.acc,cx-13,cy);
             for(let k=0;k<n.dots;k++)el(ng,'circle',{cx:cx+10+k*5,cy:pos%2===0?cy-4:cy,r:1.8});
-            if(n.fermata){const fy=Math.min(y-8,hoch?se-7:cy-12);el(ng,'path',{d:`M${cx-9} ${fy}C${cx-8} ${fy-12} ${cx+8} ${fy-12} ${cx+9} ${fy}C${cx+6} ${fy-8} ${cx-6} ${fy-8} ${cx-9} ${fy}z`});el(ng,'circle',{cx,cy:fy-2,r:1.8})}
+            if(n.fermata){glyph(ng,0xE4C0,cx,Math.min(y-6,hoch?se-5:cy-10))}
             n._x=cx;n._y=cy;n._hoch=hoch;merk.x=cx;merk.zeile=svg;
             // Bögen
             for(const art of ['slur','tie']){
@@ -314,7 +305,7 @@ function zeichne(){
             }
           }
           if(balken){
-            const real=gr.filter(n=>!n.rest), s=hoch?1:-1, sx=n=>n._x+(hoch?4.8:-4.8);
+            const real=gr.filter(n=>!n.rest), s=hoch?1:-1, sx=n=>n._x+(hoch?4.3:-4.3);
             el(svg,'rect',{x:sx(real[0])-.6,y:bY-(hoch?0:4),width:sx(real.at(-1))-sx(real[0])+1.2,height:4});
             real.forEach((n,k)=>{if(n.type!=='16th'&&n.type!=='32nd')return;
               const nb=real[k+1], vb=real[k-1]; let a=sx(n),b=null;
@@ -335,29 +326,58 @@ function zeichne(){
   });
 }
 
-/* ---------- Flügel: Aufnahmen eines echten Instruments ---------- */
-const PROBEN_URL='https://tonejs.github.io/audio/salamander/';
-const PROBEN=[]; // {midi, klang}
-let ladeKlavier=null;
-function klavierLaden(){
-  if(ladeKlavier)return ladeKlavier;
-  const liste=[];
-  for(let o=2;o<=6;o++)for(const [n,h] of [['C',0],['Ds',3],['Fs',6],['A',9]])if(o<6||n==='C')liste.push([n+o,12*(o+1)+h]);
-  const dekoder=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
-  $('klavierinfo').textContent='Der Flügel wird geladen …';
-  ladeKlavier=Promise.all(liste.map(async([name,midi])=>{
-    const a=await fetch(PROBEN_URL+name+'.mp3');if(!a.ok)throw Error(name);
-    return {midi,klang:await dekoder.decodeAudioData(await a.arrayBuffer())};
-  })).then(p=>{PROBEN.push(...p);$('klavierinfo').textContent=''})
-    .catch(()=>{ladeKlavier=null;$('klavierinfo').textContent='Der Flügel konnte nicht geladen werden. Es erklingt ein Ersatzton.'});
-  return ladeKlavier;
+/* ---------- Klänge: MuseScore_General (Ordner klang/) und wahlweise Salamander-Flügel ---------- */
+const SALAMANDER='https://tonejs.github.io/audio/salamander/';
+const LAUTHEIT={klavier:.09,salamander:.09,violine:.055,viola:.05,cello:.07,floete:.04,oboe:.04,fagott:.05,trompete:.035,pauke:.05};
+const SAMMLUNG={}, LADEN={};
+let klangListe=null;
+const klavierArt=()=>$('klavier').value;
+function art(p){
+  if(p.chor)return klavierArt();
+  const n=p.roh;
+  return /Tromb|Tromp/i.test(n)?'trompete':/Timp|Pauk/i.test(n)?'pauke':/Flaut|Fl[öo]te/i.test(n)?'floete':/Obo/i.test(n)?'oboe':
+    /Violin(?!c)/i.test(n)?'violine':/Viola/i.test(n)?'viola':/Cell|Continuo/i.test(n)?'cello':/Fag/i.test(n)?'fagott':'violine';
 }
-function fluegel(midi,wann,dauer,ziel){
-  let p=PROBEN[0];for(const q of PROBEN)if(Math.abs(q.midi-midi)<Math.abs(p.midi-midi))p=q;
-  const o=ac.createBufferSource(),g=ac.createGain(),ab=wann+Math.max(.08,dauer-.04);
-  o.buffer=p.klang;o.playbackRate.value=2**((midi-p.midi)/12);
-  g.gain.setValueAtTime(.9,wann);g.gain.setTargetAtTime(0,ab,.09); // Taste loslassen
-  o.connect(g);g.connect(ziel);o.start(wann);o.stop(ab+.6);
+function lautheit(klang){ // mittlere Stärke des Anfangs, damit alle Instrumente ausgewogen sind
+  const d=klang.getChannelData(0),n=Math.min(d.length,klang.sampleRate*.6|0);let q=0;
+  for(let i=0;i<n;i++)q+=d[i]*d[i];return Math.sqrt(q/n)||1;
+}
+function ladeKlang(name){
+  return LADEN[name]||(LADEN[name]=(async()=>{
+    const dekoder=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
+    const hole=async url=>{const a=await fetch(url);if(!a.ok)throw Error(url);return a};
+    let liste,basis;
+    if(name==='salamander'){
+      basis=SALAMANDER;liste=[];
+      for(let o=2;o<=6;o++)for(const [n,h] of [['C',0],['Ds',3],['Fs',6],['A',9]])if(o<6||n==='C')liste.push({datei:n+o+'.mp3',stimm:12*(o+1)+h});
+    }else{
+      klangListe=klangListe||hole('klang/klang.json').then(a=>a.json());
+      basis='klang/';liste=(await klangListe)[name];
+    }
+    SAMMLUNG[name]=await Promise.all(liste.map(async z=>{
+      const klang=await dekoder.decodeAudioData(await (await hole(basis+z.datei)).arrayBuffer());
+      return {...z,klang,pegel:LAUTHEIT[name]/lautheit(klang)};
+    }));
+  })().catch(e=>{delete LADEN[name];throw e}));
+}
+async function klaengeLaden(){
+  const namen=[...new Set(S.parts.map(art))];
+  $('klavierinfo').textContent='Die Instrumente werden geladen …';
+  const ergebnis=await Promise.allSettled(namen.map(ladeKlang));
+  $('klavierinfo').textContent=ergebnis.some(e=>e.status==='rejected')?'Ein Instrument konnte nicht geladen werden. Dafür erklingt ein Ersatzton.':'';
+}
+function probe(name,midi,wann,dauer,ziel){
+  const abstand=z=>z.lo!=null?(midi<z.lo?z.lo-midi:midi>z.hi?midi-z.hi:0):Math.abs(midi-z.stimm);
+  const z=SAMMLUNG[name].reduce((a,b)=>abstand(b)<abstand(a)?b:a);
+  const o=ac.createBufferSource(),g=ac.createGain(),klavier=name==='klavier'||name==='salamander';
+  const ab=wann+Math.max(.08,dauer-.04),los=klavier?.09:.07;
+  o.buffer=z.klang;o.playbackRate.value=2**((midi-z.stimm)/12);
+  if(z.schleife){o.loop=true;o.loopStart=z.schleife[0];o.loopEnd=z.schleife[1]}
+  g.gain.setValueAtTime(klavier?z.pegel:0,wann);
+  if(!klavier)g.gain.linearRampToValueAtTime(z.pegel,wann+.03);
+  else if(z.schleife)g.gain.setTargetAtTime(z.pegel*.12,wann+.25,1.1); // Klavierton klingt aus
+  g.gain.setTargetAtTime(0,ab,los);
+  o.connect(g);g.connect(ziel);o.start(wann);o.stop(ab+los*7);
   S.quellen.add(o);o.onended=()=>S.quellen.delete(o);
 }
 
@@ -411,34 +431,13 @@ function audio(){
   if(aus.length!==S.parts.length){aus=S.parts.map(()=>{const g=ac.createGain();g.connect(S.comp);return g});pegel()}
 }
 const wellen={};
-const KLANG={klavier:[0,1,.55,.32,.2,.14,.08,.06,.04,.03,.02],bass:[0,1,.5,.25,.12,.06],holz:[0,1,.2,.08,.03],
-  streicher:[0,1,.5,.33,.25,.2,.16,.14,.12],blech:[0,1,.8,.6,.45,.3,.2,.1],pauke:[0,1,.3,.1]};
-function art(p){
-  if(p.chor)return 'klavier';
-  return /Tromb|Tromp|Corno|Horn/i.test(p.roh)?'blech':/Timp|Pauk/i.test(p.roh)?'pauke':/Flaut|Fl[öo]te|Obo/i.test(p.roh)?'holz':/Violin|Viola/i.test(p.roh)?'streicher':'bass';
-}
-function ton(midi,wann,dauer,ziel,art){
-  if(art==='klavier'&&PROBEN.length)return fluegel(midi,wann,dauer,ziel);
-  if(!wellen[art]){
-    const h=KLANG[art];
-    wellen[art]=ac.createPeriodicWave(new Float32Array(h.length),new Float32Array(h));
-  }
+let ersatzWelle=null;
+function ton(midi,wann,dauer,ziel,name){
+  if(SAMMLUNG[name])return probe(name,midi,wann,dauer,ziel);
+  ersatzWelle=ersatzWelle||ac.createPeriodicWave(new Float32Array(6),new Float32Array([0,1,.4,.2,.1,.05]));
   const o=ac.createOscillator(),g=ac.createGain();
-  o.setPeriodicWave(wellen[art]);o.frequency.value=440*2**((midi-69)/12);
-  if(art==='klavier'){ // harter Anschlag, dann ausklingen; der Klang wird dabei weicher
-    const f=ac.createBiquadFilter(),hz=o.frequency.value,ab=wann+Math.max(.08,dauer-.05);
-    f.type='lowpass';f.Q.value=.3;
-    f.frequency.setValueAtTime(Math.min(9000,hz*10),wann);f.frequency.setTargetAtTime(hz*3,wann,.35);
-    g.gain.setValueAtTime(0,wann);g.gain.linearRampToValueAtTime(.4,wann+.006);
-    g.gain.setTargetAtTime(.2,wann+.006,.12);
-    g.gain.setTargetAtTime(.06,wann+.3,.9);
-    g.gain.setTargetAtTime(0,ab,.05);
-    o.connect(f);f.connect(g);g.connect(ziel);o.start(wann);o.stop(ab+.4);
-    S.quellen.add(o);o.onended=()=>S.quellen.delete(o);
-    return;
-  }
-  g.gain.setValueAtTime(0,wann);g.gain.linearRampToValueAtTime(.22,wann+.03);
-  g.gain.setTargetAtTime(.15,wann+.05,.25);
+  o.setPeriodicWave(ersatzWelle);o.frequency.value=440*2**((midi-69)/12);
+  g.gain.setValueAtTime(0,wann);g.gain.linearRampToValueAtTime(.12,wann+.03);
   g.gain.setTargetAtTime(0,wann+Math.max(.06,dauer-.07),.025);
   o.connect(g);g.connect(ziel);o.start(wann);o.stop(wann+dauer+.15);
   S.quellen.add(o);o.onended=()=>S.quellen.delete(o);
@@ -563,7 +562,7 @@ function lade(xml,tempo){
   const neu=lies(xml);if(tempo)neu.tempo=tempo;
   if(S){halt()}
   const alt=S||{};S=neu;S.comp=alt.comp;S.quellen=alt.quellen;aus=[];pos=0;letzteZeile=null;
-  S.laut=S.parts.map(p=>p.chor?75:55);
+  S.laut=S.parts.map(p=>p.chor?75:45);
   S.sicht=S.parts.map(p=>p.chor);S.meine=null;
   $('titel').textContent=S.titel;
   $('von').value=S.takte[0].nr;$('bis').value=S.takte.at(-1).nr;$('schleife').checked=false;$('tempo').value=100;
@@ -573,7 +572,7 @@ let wartet=false;
 $('play').onclick=async()=>{
   if(spielt){halt();markiere();return}
   if(wartet)return;
-  wartet=true;audio();const stueck=S;await klavierLaden();wartet=false;
+  wartet=true;audio();const stueck=S;await klaengeLaden();wartet=false;
   if(S===stueck)start(true);
 };
 $('stop').onclick=()=>{halt();pos=0;markiere();scrollTo({top:0,behavior:'smooth'})};
@@ -594,6 +593,10 @@ async function waehle(i){
 STUECKE.forEach((st,i)=>$('werk').add(new Option(st.titel,i)));
 $('werk').onchange=e=>{e.target.blur();waehle(+e.target.value)};
 let zuletzt=0;try{zuletzt=+localStorage.getItem('stueck')||0}catch(e){}
-waehle(STUECKE[zuletzt]?zuletzt:0);
-klavierLaden();
+try{$('klavier').value=localStorage.getItem('klavier')||'klavier'}catch(e){}
+if(!$('klavier').value)$('klavier').value='klavier';
+$('klavier').onchange=async e=>{e.target.blur();try{localStorage.setItem('klavier',klavierArt())}catch(x){}
+  const lief=spielt;halt();await klaengeLaden();if(lief)start(false)};
+// erst die Notenschrift laden, dann zeichnen
+document.fonts.load('32px Leland').finally(async()=>{await waehle(STUECKE[zuletzt]?zuletzt:0);if(S)klaengeLaden()});
 </script></body></html>
