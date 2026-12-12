@@ -57,9 +57,14 @@ main{max-width:1340px;margin:16px auto;padding:0 16px;display:flex;gap:16px;alig
 const $=id=>document.getElementById(id);
 // Hier werden neue Stücke eingetragen. tempo = Viertel pro Minute (ohne Angabe gilt die Datei)
 const STUECKE=[
-  {titel:'WO 1 – Jauchzet, frohlocket',datei:'noten/wo-01.musicxml'},
-  {titel:'WO 5 – Wie soll ich dich empfangen',datei:'noten/wo-05.musicxml'},
-  {titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
+  {teil:'Teil 1',titel:'WO 1 – Jauchzet, frohlocket',datei:'noten/wo-01.musicxml',trillerVorschlag:true},
+  {teil:'Teil 1',titel:'WO 5 – Wie soll ich dich empfangen',datei:'noten/wo-05.musicxml'},
+  {teil:'Teil 1',titel:'WO 9 – Ach mein herzliebes Jesulein',datei:'noten/wo-09.musicxml'},
+  {teil:'Teil 2',titel:'WO 12 – Brich an, o schönes Morgenlicht',datei:'noten/wo-12.musicxml'},
+  {teil:'Teil 2',titel:'WO 17 – Schaut hin, dort liegt im finstern Stall',datei:'noten/wo-17.musicxml'},
+  {teil:'Teil 2',titel:'WO 21 – Ehre sei Gott in der Höhe',datei:'noten/wo-21.musicxml'},
+  {teil:'Teil 2',titel:'WO 23 – Wir singen dir in deinem Heer',datei:'noten/wo-23.musicxml'},
+  {teil:'Teil 6',titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
 ];
 const NS='http://www.w3.org/2000/svg';
 const STUFE={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HALB={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -72,9 +77,14 @@ function lies(xml){
   if(!doc.querySelector('score-partwise'))throw Error('Das ist keine MusicXML-Partitur.');
   const namen=[...doc.querySelectorAll('score-part')].map(p=>[p.id,t(p,'part-name')]);
   const takte=[]; let titel='';
-  const parts=[...doc.querySelectorAll('score-partwise>part')].map((pe,pi)=>{
+  const zeilen=[...doc.querySelectorAll('score-partwise>part')].flatMap(pe=>{
+    const n=+t(pe,'attributes staves')||1;
+    return Array.from({length:n},(_,k)=>({pe,system:k+1,systeme:n}));
+  });
+  const parts=zeilen.map(({pe,system,systeme},pi)=>{
     const roh=(namen.find(n=>n[0]===pe.id)||[0,''])[1];
     let name=roh.split('\n')[0].replace(/\.$/,'').trim();
+    if(systeme===4&&/^Sopran/.test(name))name=['Soprano','Alto','Tenore','Basso'][system-1];
     name=({Soprano:'Sopran',Alto:'Alt',Tenore:'Tenor',Basso:'Bass'})[name]||name;
     const chor=/^(Sopran|Alt|Tenor|Bass)( I+)?$/.test(name);
     let div=1,clef={sign:'G',line:2,okt:0},fifths=0,zeit=[4,4],tempo=0;
@@ -85,7 +95,7 @@ function lies(xml){
           if(t(c,'divisions'))div=+t(c,'divisions');
           if(t(c,'fifths'))fifths=+t(c,'fifths');
           if(t(c,'beats'))zeit=[+t(c,'beats'),+t(c,'beat-type')];
-          const cl=c.querySelector('clef');
+          const cl=[...c.querySelectorAll('clef')].find(x=>(+x.getAttribute('number')||1)===system);
           if(cl)clef={sign:t(cl,'sign'),line:+t(cl,'line')||2,okt:+t(cl,'clef-octave-change')||0};
         }else if(c.tagName==='direction'){
           const s=c.querySelector('sound[tempo]'); if(s&&!tempo)tempo=+s.getAttribute('tempo');
@@ -99,16 +109,25 @@ function lies(xml){
           const r=c.querySelector('repeat'); if(r)M[r.getAttribute('direction')]=true;
         }else if(c.tagName==='note'){
           if(c.querySelector('grace'))continue;
+          if(systeme>1&&(+t(c,'staff')||1)!==system){ // gehört in ein anderes System
+            if(!c.querySelector('chord')){last=pos;pos+=+t(c,'duration')/div;max=Math.max(max,pos)}
+            continue;
+          }
           const dur=+t(c,'duration')/div, akk=!!c.querySelector('chord'), on=akk?last:pos;
           const p=c.querySelector('pitch');
           const n={on,dur,part:pi,type:t(c,'type')||'whole',dots:c.querySelectorAll('dot').length,
             rest:!p,ganz:!!c.querySelector('rest[measure=yes]'),voice:t(c,'voice')||'1',clef,acc:t(c,'accidental'),
             tieStart:!!c.querySelector('tie[type=start]'),tieStop:!!c.querySelector('tie[type=stop]'),
             slurStart:!!c.querySelector('slur[type=start]'),slurStop:!!c.querySelector('slur[type=stop]'),
-            fermata:!!c.querySelector('fermata'),beam:t(c,'beam[number="1"]'),beam2:t(c,'beam[number="2"]'),
+            fermata:!!c.querySelector('fermata'),triller:!!c.querySelector('trill-mark'),beam:t(c,'beam[number="1"]'),beam2:t(c,'beam[number="2"]'),
             lyrics:[...c.querySelectorAll('lyric')].map(l=>({v:+l.getAttribute('number')||1,text:t(l,'text'),syl:t(l,'syllabic')}))};
           if(p){const st=t(p,'step'),o=+t(p,'octave'),al=+t(p,'alter')||0;
-            n.midi=12*(o+1)+HALB[st]+al; n.dia=7*o+STUFE[st];}
+            n.midi=12*(o+1)+HALB[st]+al; n.dia=7*o+STUFE[st];n.alter=al;
+            if(n.triller){ // obere Nebennote: Vorzeichen aus dem Takt, sonst aus der Tonart
+              const d=n.dia+1,buchst='CDEFGAB'[d%7],vorher=noten.findLast(x=>x.dia===d);
+              const tonart=fifths>0&&'FCGDAEB'.slice(0,fifths).includes(buchst)?1:fifths<0&&'BEADGCF'.slice(0,-fifths).includes(buchst)?-1:0;
+              n.ober=12*(Math.floor(d/7)+1)+HALB[buchst]+(vorher?vorher.alter:tonart);
+            }}
           noten.push(n); if(!akk){last=pos;pos+=dur;} max=Math.max(max,pos);
         }
       }
@@ -262,6 +281,7 @@ function zeichne(){
             const fahne={eighth:0xE240,'16th':0xE242,'32nd':0xE244,'64th':0xE246}[n.type];
             if(!balken&&fahne)glyph(ng,fahne+(hoch?0:1),sx-.6,se,false);
             if(n.acc)vorzeichen(ng,n.acc,cx-13,cy);
+            if(n.triller)glyph(ng,0xE566,cx,Math.min(y-5,hoch?se-6:cy-9));
             for(let k=0;k<n.dots;k++)el(ng,'circle',{cx:cx+10+k*5,cy:pos%2===0?cy-4:cy,r:1.8});
             if(n.fermata){glyph(ng,0xE4C0,cx,Math.min(y-6,hoch?se-5:cy-10))}
             n._x=cx;n._y=cy;n._hoch=hoch;merk.x=cx;merk.zeile=svg;
@@ -294,10 +314,13 @@ function zeichne(){
           if(balken){
             const real=gr.filter(n=>!n.rest), s=hoch?1:-1, sx=n=>n._x+(hoch?4.3:-4.3);
             el(svg,'rect',{x:sx(real[0])-.6,y:bY-(hoch?0:4),width:sx(real.at(-1))-sx(real[0])+1.2,height:4});
-            real.forEach((n,k)=>{if(n.type!=='16th'&&n.type!=='32nd')return;
+            // weitere Balken: 16tel haben 2, 32stel 3, 64stel 4
+            const zahl=n=>({'16th':2,'32nd':3,'64th':4})[n&&n.type]||1;
+            for(let ebene=2;ebene<=4;ebene++)real.forEach((n,k)=>{
+              if(zahl(n)<ebene)return;
               const nb=real[k+1], vb=real[k-1]; let a=sx(n),b=null;
-              if(nb&&/16th|32nd/.test(nb.type))b=sx(nb); else if(!(vb&&/16th|32nd/.test(vb.type)))b=a+(k?-8:8);
-              if(b!=null)el(svg,'rect',{x:Math.min(a,b),y:bY+s*7-(hoch?0:4),width:Math.abs(b-a),height:4});
+              if(zahl(nb)>=ebene)b=sx(nb); else if(zahl(vb)<ebene)b=a+(k?-8:8);
+              if(b!=null)el(svg,'rect',{x:Math.min(a,b),y:bY+s*6*(ebene-1)-(hoch?0:4),width:Math.abs(b-a),height:4});
             });
           }
         }
@@ -403,6 +426,9 @@ function baue(){
       const k=n.voice+':'+n.midi;
       if(n.tieStop&&offen[k]){offen[k].dur+=n.dur;if(!n.tieStart)delete offen[k];continue}
       const e={t:f.start+n.on,dur:n.dur,midi:n.midi,part:i};ereig.push(e);
+      if(n.triller&&S.trillerVorschlag){ // kurzer Vorschlag von oben, dann die Hauptnote
+        const v=n.dur/3;ereig.push({t:e.t,dur:v,midi:n.ober,part:i});e.t+=v;e.dur-=v;
+      }
       if(n.tieStart)offen[k]=e;
     }
   });
@@ -571,10 +597,15 @@ async function waehle(i){
     let xml=window.EINGEBETTET?.[st.datei];
     if(!xml){const a=await fetch(st.datei);if(!a.ok)throw Error('Datei nicht gefunden.');xml=await a.text()}
     lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo);
+    S.trillerVorschlag=!!st.trillerVorschlag;
     try{localStorage.setItem('stueck',i)}catch(e){}
   }catch(x){$('titel').textContent='Das Stück konnte nicht geladen werden. '+x.message}
 }
-STUECKE.forEach((st,i)=>$('werk').add(new Option(st.titel,i)));
+const gruppen={};
+STUECKE.forEach((st,i)=>{
+  if(!gruppen[st.teil]){gruppen[st.teil]=document.createElement('optgroup');gruppen[st.teil].label=st.teil;$('werk').append(gruppen[st.teil])}
+  gruppen[st.teil].append(new Option(st.titel,i));
+});
 $('werk').onchange=e=>{e.target.blur();waehle(+e.target.value)};
 let zuletzt=0;try{zuletzt=+localStorage.getItem('stueck')||0}catch(e){}
 // erst die Notenschrift laden, dann zeichnen
