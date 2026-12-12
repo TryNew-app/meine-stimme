@@ -12,7 +12,7 @@ h1{font-size:18px;margin:0 8px 0 0}
 button,.knopf{font:inherit;border:1px solid #bbb;background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer}
 button.an{background:#2456a6;border-color:#2456a6;color:#fff}
 #play{min-width:110px;font-weight:600}
-select{font:inherit;padding:7px;border-radius:8px;border:1px solid #bbb;max-width:340px}
+select{font:inherit;padding:7px;border-radius:8px;border:1px solid #bbb;max-width:260px}
 input[type=number]{width:58px;font:inherit;padding:5px}
 input[type=range]{width:110px;vertical-align:middle}
 .stimme{display:flex;align-items:center;gap:6px;background:#f4f2ee;border-radius:10px;padding:4px 8px 4px 4px}
@@ -51,7 +51,8 @@ const $=id=>document.getElementById(id);
 // Hier werden neue Stücke eingetragen. tempo = Viertel pro Minute (ohne Angabe gilt die Datei)
 const STUECKE=[
   {titel:'WO 1 – Jauchzet, frohlocket',datei:'noten/wo-01.musicxml'},
-  {titel:'WO 5 – Wie soll ich dich empfangen',datei:'noten/wo-05.musicxml'}
+  {titel:'WO 5 – Wie soll ich dich empfangen',datei:'noten/wo-05.musicxml'},
+  {titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
 ];
 const NS='http://www.w3.org/2000/svg';
 const STUFE={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HALB={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
@@ -226,7 +227,7 @@ function zeichne(){
           const y=oben[i], g=el(svg,'g',{class:'note'}), a=x+14, b=x+tw-14;
           el(g,'rect',{x:a,y:y+2*G-3,width:b-a,height:6});
           el(g,'path',{d:`M${a} ${y+G}v${2*G}M${b} ${y+G}v${2*G}`,stroke:'currentColor','stroke-width':1.6});
-          el(g,'text',{x:(a+b)/2,y:y-4,'text-anchor':'middle','font-size':15,'font-weight':700},T.pause);
+          el(g,'text',{x:(a+b)/2,y:y-4,'text-anchor':'middle','font-size':15,'font-weight':700},T.pause-(T.mi===0&&S.takte[0].nr==='0'?1:0));
           for(let k=0;k<T.pause;k++)S.marken.push({el:g,part:i,mi:T.mi+k,on:0,dur:S.takte[T.mi+k].len,zeile:svg});
           delete silben[i+'/1'];delete laeuft[i+'/1'];delete laeuft[i+'/2'];
         }
