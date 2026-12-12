@@ -329,15 +329,13 @@ function zeichne(){
 
 /* ---------- Klänge: MuseScore_General (Ordner klang/) und wahlweise Salamander-Flügel ---------- */
 const SALAMANDER='https://tonejs.github.io/audio/salamander/';
-const LAUTHEIT={klavier:.09,salamander:.09,violine:.055,viola:.05,cello:.07,floete:.04,oboe:.04,fagott:.05,trompete:.035,pauke:.05};
+const LAUTHEIT={klavier:.09,salamander:.09,violine:.055,viola:.05,cello:.07,floete:.04,oboe:.04,fagott:.05,trompete:.035,pauke:.05,streicher:.05};
 const SAMMLUNG={}, LADEN={};
 let klangListe=null;
 const klavierArt=()=>$('klavier').value;
 function art(p){
   if(p.chor)return klavierArt();
-  const n=p.roh;
-  return /Tromb|Tromp/i.test(n)?'trompete':/Timp|Pauk/i.test(n)?'pauke':/Flaut|Fl[öo]te/i.test(n)?'floete':/Obo/i.test(n)?'oboe':
-    /Violin(?!c)/i.test(n)?'violine':/Viola/i.test(n)?'viola':/Cell|Continuo/i.test(n)?'cello':/Fag/i.test(n)?'fagott':'violine';
+  return /Timp|Pauk/i.test(p.roh)?'pauke':'streicher'; // Begleitung: "Strings Fast" aus MuseScore
 }
 function lautheit(klang){ // mittlere Stärke des Anfangs, damit alle Instrumente ausgewogen sind
   const d=klang.getChannelData(0),n=Math.min(d.length,klang.sampleRate*.6|0);let q=0;
@@ -494,6 +492,8 @@ function markiere(){
   $('takt').textContent=S.takte[f.mi].nr;
   zeigeBalken(f.mi,rel);
   zeile=S.lagen[f.mi]?.svg;
+  // schon auf der letzten Achtel des Takts zur nächsten Zeile blättern
+  if(spielt&&rel>=S.takte[f.mi].len-.5-1e-6){const n=S.folge[S.folge.indexOf(f)+1];if(n)zeile=S.lagen[n.mi]?.svg||zeile}
   if(spielt&&zeile&&zeile!==letzteZeile){
     letzteZeile=zeile;const r=zeile.getBoundingClientRect(),kopf=document.querySelector('header').offsetHeight;
     if(r.top<kopf||r.bottom>innerHeight)scrollBy({top:r.top-kopf-10,behavior:'smooth'});

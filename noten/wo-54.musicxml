@@ -94282,7 +94282,7 @@ Organo.</part-name>
 			<attributes>
 				<clef>
 					<sign>G</sign>
-					<line>2</line>
+					<line>2</line><clef-octave-change>-1</clef-octave-change>
 				</clef>
 			</attributes>
 			<note>
@@ -94591,7 +94591,7 @@ Organo.</part-name>
 			<attributes>
 				<clef>
 					<sign>G</sign>
-					<line>2</line>
+					<line>2</line><clef-octave-change>-1</clef-octave-change>
 				</clef>
 			</attributes>
 			<note>
@@ -94837,7 +94837,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>A</step>
-					<octave>4</octave>
+					<octave>3</octave>
 				</pitch>
 				<duration>240</duration>
 				<voice>1</voice>
@@ -94852,7 +94852,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>D</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>480</duration>
 				<voice>1</voice>
@@ -94865,7 +94865,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>A</step>
-					<octave>4</octave>
+					<octave>3</octave>
 				</pitch>
 				<duration>240</duration>
 				<voice>1</voice>
@@ -94880,7 +94880,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>E</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>480</duration>
 				<voice>1</voice>
@@ -94893,7 +94893,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>A</step>
-					<octave>4</octave>
+					<octave>3</octave>
 				</pitch>
 				<duration>240</duration>
 				<voice>1</voice>
@@ -94909,7 +94909,7 @@ Organo.</part-name>
 				<pitch>
 					<step>F</step>
 					<alter>1</alter>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>240</duration>
 				<voice>1</voice>
@@ -94923,7 +94923,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>E</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -94935,7 +94935,7 @@ Organo.</part-name>
 				<pitch>
 					<step>F</step>
 					<alter>1</alter>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -94946,7 +94946,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>G</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -94961,7 +94961,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>E</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -94974,7 +94974,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>G</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -94993,7 +94993,7 @@ Organo.</part-name>
 				<pitch>
 					<step>F</step>
 					<alter>1</alter>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95004,7 +95004,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>E</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95015,7 +95015,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>D</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95030,7 +95030,7 @@ Organo.</part-name>
 				<pitch>
 					<step>F</step>
 					<alter>1</alter>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95044,7 +95044,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>D</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95061,7 +95061,7 @@ Organo.</part-name>
 				<pitch>
 					<step>F</step>
 					<alter>1</alter>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95075,7 +95075,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>E</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95086,7 +95086,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>D</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95098,7 +95098,7 @@ Organo.</part-name>
 				<pitch>
 					<step>C</step>
 					<alter>1</alter>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95112,7 +95112,7 @@ Organo.</part-name>
 			<note>
 				<pitch>
 					<step>E</step>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
@@ -95127,7 +95127,7 @@ Organo.</part-name>
 				<pitch>
 					<step>C</step>
 					<alter>1</alter>
-					<octave>5</octave>
+					<octave>4</octave>
 				</pitch>
 				<duration>120</duration>
 				<voice>1</voice>
