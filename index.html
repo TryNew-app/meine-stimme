@@ -68,6 +68,10 @@ const STUECKE=[
   {teil:'Teil 2',titel:'WO 23 – Wir singen dir in deinem Heer',datei:'noten/wo-23.musicxml'},
   {teil:'Teil 4',titel:'WO 36 – Fallt mit Danken, fallt mit Loben',datei:'noten/wo-36.musicxml',trillerVorschlag:'nachWert'},
   {teil:'Teil 4',titel:'WO 42 – Jesus, richte mein Beginnen',datei:'noten/wo-42.musicxml'},
+  {teil:'Teil 5',titel:'WO 43 – Ehre sei dir, Gott, gesungen',datei:'noten/wo-43.musicxml'},
+  {teil:'Teil 5',titel:'WO 45 – Wo ist der neugeborne König der Jüden',datei:'noten/wo-45.musicxml'},
+  {teil:'Teil 5',titel:'WO 46 – Dein Glanz all Finsternis verzehrt',datei:'noten/wo-46.musicxml'},
+  {teil:'Teil 5',titel:'WO 53 – Zwar ist solche Herzensstube',datei:'noten/wo-53.musicxml'},
   {teil:'Teil 6',titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
 ];
 const NS='http://www.w3.org/2000/svg';
@@ -420,6 +424,10 @@ function ablauf(){ // Takte in Spielreihenfolge (mit Wiederholungen)
     else if(S.takte[i].dacapo){
       const ende=S.takte.findIndex(T=>T.fine);
       for(let k=0;k<=(ende<0?i:ende);k++)folge.push({mi:k});
+      if(ende>=0){ // der letzte Takt endet mit der Fermate, nicht erst am Taktstrich
+        const halt=S.parts.filter(p=>p.chor).flatMap(p=>p.measures[ende]?.noten||[]).filter(n=>n.fermata).map(n=>n.on+n.dur);
+        if(halt.length)folge.at(-1).bis=Math.min(...halt);
+      }
       break;
     }
   }
@@ -434,15 +442,15 @@ function baue(){
     if(a<0)a=0; if(b<a)b=a;
     folge=[];for(let i=a;i<=b;i++)folge.push({mi:i});
   }else folge=ablauf();
-  let q=0; S.folge=folge.map(f=>{const o={...f,start:q};q+=S.takte[f.mi].len;return o}); S.laenge=q;
+  let q=0; S.folge=folge.map(f=>{const o={...f,start:q};q+=f.bis??S.takte[f.mi].len;return o}); S.laenge=q;
   ereig=[];
   S.parts.forEach((p,i)=>{
     const offen={};
     for(const f of S.folge)for(const n of p.measures[f.mi]?.noten||[]){
-      if(n.rest)continue;
+      if(n.rest||n.on>=f.bis)continue;
       const k=n.voice+':'+n.midi;
       if(n.tieStop&&offen[k]){offen[k].dur+=n.dur;if(!n.tieStart)delete offen[k];continue}
-      const e={t:f.start+n.on,dur:n.dur,midi:n.midi,part:i};ereig.push(e);
+      const e={t:f.start+n.on,dur:Math.min(n.dur,(f.bis??Infinity)-n.on),midi:n.midi,part:i};ereig.push(e);
       if(n.triller&&S.trillerVorschlag){ // kurzer Vorschlag von oben, dann die Hauptnote
         const vor=(midi,v)=>{ereig.push({t:e.t,dur:v,midi,part:i});e.t+=v;e.dur-=v};
         if(S.trillerVorschlag!=='nachWert')vor(n.ober,n.dur/3);
