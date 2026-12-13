@@ -64,6 +64,8 @@ const STUECKE=[
   {teil:'Teil 2',titel:'WO 17 – Schaut hin, dort liegt im finstern Stall',datei:'noten/wo-17.musicxml'},
   {teil:'Teil 2',titel:'WO 21 – Ehre sei Gott in der Höhe',datei:'noten/wo-21.musicxml',eng:true},
   {teil:'Teil 2',titel:'WO 23 – Wir singen dir in deinem Heer',datei:'noten/wo-23.musicxml'},
+  {teil:'Teil 4',titel:'WO 36 – Fallt mit Danken, fallt mit Loben',datei:'noten/wo-36.musicxml'},
+  {teil:'Teil 4',titel:'WO 42 – Jesus, richte mein Beginnen',datei:'noten/wo-42.musicxml'},
   {teil:'Teil 6',titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
 ];
 const NS='http://www.w3.org/2000/svg';
@@ -89,7 +91,7 @@ function lies(xml){
     const chor=/^(Sopran|Alt|Tenor|Bass)( I+)?$/.test(name);
     let div=1,clef={sign:'G',line:2,okt:0},fifths=0,zeit=[4,4],tempo=0;
     const measures=[...pe.querySelectorAll(':scope>measure')].map((m,mi)=>{
-      let pos=0,max=0,last=0; const noten=[]; const M={noten};
+      let pos=0,max=0,last=0,vorschlag=false; const noten=[]; const M={noten};
       for(const c of m.children){
         if(c.tagName==='attributes'){
           if(t(c,'divisions'))div=+t(c,'divisions');
@@ -107,8 +109,10 @@ function lies(xml){
         else if(c.tagName==='forward')pos+=+t(c,'duration')/div;
         else if(c.tagName==='barline'){
           const r=c.querySelector('repeat'); if(r)M[r.getAttribute('direction')]=true;
+          const v=c.querySelector('ending[type=start]'); if(v)M.volta=v.getAttribute('number'); // 1. / 2. Schluss
         }else if(c.tagName==='note'){
-          if(c.querySelector('grace'))continue;
+          if(c.querySelector('grace')){ // wird nicht gezeigt, sein Bogen darum auch nicht
+            if((+t(c,'staff')||1)===system&&c.querySelector('slur[type=start]'))vorschlag=true; continue}
           if(systeme>1&&(+t(c,'staff')||1)!==system){ // gehört in ein anderes System
             if(!c.querySelector('chord')){last=pos;pos+=+t(c,'duration')/div;max=Math.max(max,pos)}
             continue;
@@ -128,11 +132,12 @@ function lies(xml){
               const tonart=fifths>0&&'FCGDAEB'.slice(0,fifths).includes(buchst)?1:fifths<0&&'BEADGCF'.slice(0,-fifths).includes(buchst)?-1:0;
               n.ober=12*(Math.floor(d/7)+1)+HALB[buchst]+(vorher?vorher.alter:tonart);
             }}
+          if(vorschlag&&(+t(c,'staff')||1)===system){vorschlag=false;n.slurStop=false}
           noten.push(n); if(!akk){last=pos;pos+=dur;} max=Math.max(max,pos);
         }
       }
       const T=takte[mi]||(takte[mi]={nr:m.getAttribute('number'),len:0});
-      T.len=Math.max(T.len,max); if(M.forward)T.forward=true; if(M.backward)T.backward=true;
+      T.len=Math.max(T.len,max); if(M.forward)T.forward=true; if(M.backward)T.backward=true; if(M.volta)T.volta=M.volta;
       M.clef=clef;M.fifths=fifths;M.zeit=zeit;
       return M;
     });
@@ -177,7 +182,7 @@ function zeichne(){
   });
   // lange Pausen zusammenfassen
   const still=mi=>sicht.every(i=>(S.parts[i].measures[mi]?.noten||[]).every(n=>n.rest));
-  const einfach=mi=>{const i=S.takte[mi];return still(mi)&&!i.forward&&!i.backward&&!i.fine&&!i.dacapo};
+  const einfach=mi=>{const i=S.takte[mi];return still(mi)&&!i.forward&&!i.backward&&!i.volta&&!i.fine&&!i.dacapo};
   const spalten=[];
   for(let mi=0;mi<takte.length;){
     let e=mi; while(e<takte.length&&einfach(e))e++;
@@ -239,6 +244,10 @@ function zeichne(){
         x+=tw;linie(x,y0,x,y1);continue;
       }
       if(info.fine||info.dacapo)el(svg,'text',{x:x+tw-4,y:y0-20,'text-anchor':'end','font-size':13,'font-style':'italic','font-weight':700},info.fine?'Fine':'Da capo al Fine');
+      if(info.volta){
+        el(svg,'path',{d:`M${x+18} ${y0-20}v-11H${x+tw-6}`,fill:'none',stroke:'#222'});
+        el(svg,'text',{x:x+23,y:y0-21,'font-size':12,'font-weight':700},info.volta+'.');
+      }
       if(info.forward){linie(x+2,y0,x+2,y1,3);linie(x+6,y0,x+6,y1)}
       for(const i of sicht){
         const y=oben[i], alle=(S.parts[i].measures[T.mi]?.noten||[]);
@@ -338,13 +347,13 @@ function zeichne(){
 
 /* ---------- Klänge: MuseScore_General (Ordner klang/) und wahlweise Salamander-Flügel ---------- */
 const SALAMANDER='https://tonejs.github.io/audio/salamander/';
-const LAUTHEIT={salamander:.09,violine:.055,viola:.05,cello:.07,floete:.04,oboe:.04,fagott:.05,trompete:.035,pauke:.05};
+const LAUTHEIT={salamander:.09,violine:.055,viola:.05,cello:.07,floete:.04,oboe:.04,fagott:.05,trompete:.035,horn:.035,pauke:.05};
 const SAMMLUNG={}, LADEN={};
 let klangListe=null;
 function art(p){
   if(p.chor)return 'salamander';
   const n=p.roh;
-  return /Tromb|Tromp/i.test(n)?'trompete':/Timp|Pauk/i.test(n)?'pauke':/Flaut|Fl[öo]te/i.test(n)?'floete':/Obo/i.test(n)?'oboe':
+  return /Corn|Horn/i.test(n)?'horn':/Tromb|Tromp/i.test(n)?'trompete':/Timp|Pauk/i.test(n)?'pauke':/Flaut|Fl[öo]te/i.test(n)?'floete':/Obo/i.test(n)?'oboe':
     /Violin(?!c)/i.test(n)?'violine':/Viola/i.test(n)?'viola':/Cell|Continuo/i.test(n)?'cello':/Fag/i.test(n)?'fagott':'violine';
 }
 function lautheit(klang){ // mittlere Stärke des Anfangs, damit alle Instrumente ausgewogen sind
@@ -398,6 +407,10 @@ function ablauf(){ // Takte in Spielreihenfolge (mit Wiederholungen)
   const folge=[]; let anfang=0; const done={};
   for(let i=0;i<S.takte.length;i++){
     if(S.takte[i].forward)anfang=i;
+    if(S.takte[i].volta==='1'){ // beim zweiten Mal den 1. Schluss überspringen
+      const k=S.takte.findIndex((T,j)=>j>=i&&T.backward);
+      if(done[k]){i=k;continue}
+    }
     folge.push({mi:i,durchgang:done.lauf===i?1:0});
     if(S.takte[i].backward&&!done[i]){done[i]=true;i=anfang-1}
     else if(S.takte[i].dacapo){
