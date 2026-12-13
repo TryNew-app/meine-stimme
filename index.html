@@ -19,18 +19,19 @@ input[type=range]{width:110px;vertical-align:middle}
 .stimme button{min-width:92px}
 main{max-width:1340px;margin:16px auto;padding:0 16px;display:flex;gap:16px;align-items:flex-start}
 .inhalt{flex:1;min-width:0}
-#stimmen{width:200px;flex:none;position:sticky;top:var(--kopf,80px);display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 6px #0001}
+#links{width:200px;flex:none;position:sticky;top:var(--kopf,80px)}
+#stimmen{display:flex;flex-direction:column;gap:8px;background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 6px #0001}
 #stimmen h2{font-size:15px;margin:0}
 #stimmen .stimme{flex-direction:column;align-items:stretch;padding:8px}
 #stimmen input[type=range]{width:100%;margin:0}
 #stimmen .begleitung{margin-top:12px}
 #stimmen .begleitung span{font-weight:600}
 .kasten{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:2px solid #2456a6;background:#eef3fb;border-radius:10px;padding:4px 12px}
-@media(max-width:760px){main{flex-direction:column;align-items:stretch}#stimmen{width:auto;position:static}}
+@media(max-width:760px){main{flex-direction:column;align-items:stretch}#links{width:auto;position:static}}
 #blatt{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 6px #0001}
 #blatt svg{display:block;width:100%;height:auto}
 #titel{font-size:17px;font-weight:600;margin:4px 6px 8px}
-.quelle{font-size:12px;color:#777;text-align:center}.quelle a{color:inherit}
+.quelle{font-size:11px;line-height:1.4;color:#777;margin:8px 4px 0}.quelle a{color:inherit}
 #klavierinfo:not(:empty){margin-bottom:10px}
 .klick{fill:transparent;cursor:pointer}
 .balken{fill:#4a90e2;opacity:.2;pointer-events:none}
@@ -50,8 +51,9 @@ main{max-width:1340px;margin:16px auto;padding:0 16px;display:flex;gap:16px;alig
  <span>Takt <b id="takt"></b></span>
 </div>
 </header>
-<main><aside id="stimmen" aria-label="Lautstärken"></aside><div class="inhalt"><div id="klavierinfo" role="status"></div><div id="blatt"><div id="titel"></div><div id="noten"></div></div>
-<p class="quelle">Instrumente: <a href="klang/LIZENZ-MuseScore_General.md">MuseScore_General</a> (MIT-Lizenz) · Notenschrift: <a href="schrift/LIZENZ-Leland.txt">Leland</a> von MuseScore (Open Font License) · Klavier: <a href="https://sfzinstruments.github.io/pianos/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a> von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>)</p></div></main>
+<main><div id="links"><aside id="stimmen" aria-label="Lautstärken"></aside>
+<p class="quelle">Instrumente: <a href="klang/LIZENZ-MuseScore_General.md">MuseScore_General</a> (MIT-Lizenz) · Notenschrift: <a href="schrift/LIZENZ-Leland.txt">Leland</a> von MuseScore (Open Font License) · Klavier: <a href="https://sfzinstruments.github.io/pianos/salamander" target="_blank" rel="noopener">Salamander Grand Piano</a> von Alexander Holm (<a href="https://creativecommons.org/licenses/by/3.0/deed.de" target="_blank" rel="noopener">CC BY 3.0</a>)</p></div><div class="inhalt"><div id="klavierinfo" role="status"></div><div id="blatt"><div id="titel"></div><div id="noten"></div></div>
+</div></main>
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
@@ -64,7 +66,7 @@ const STUECKE=[
   {teil:'Teil 2',titel:'WO 17 – Schaut hin, dort liegt im finstern Stall',datei:'noten/wo-17.musicxml'},
   {teil:'Teil 2',titel:'WO 21 – Ehre sei Gott in der Höhe',datei:'noten/wo-21.musicxml',eng:true},
   {teil:'Teil 2',titel:'WO 23 – Wir singen dir in deinem Heer',datei:'noten/wo-23.musicxml'},
-  {teil:'Teil 4',titel:'WO 36 – Fallt mit Danken, fallt mit Loben',datei:'noten/wo-36.musicxml'},
+  {teil:'Teil 4',titel:'WO 36 – Fallt mit Danken, fallt mit Loben',datei:'noten/wo-36.musicxml',trillerVorschlag:'nachWert'},
   {teil:'Teil 4',titel:'WO 42 – Jesus, richte mein Beginnen',datei:'noten/wo-42.musicxml'},
   {teil:'Teil 6',titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
 ];
@@ -241,14 +243,16 @@ function zeichne(){
           for(let k=0;k<T.pause;k++)S.marken.push({el:g,part:i,mi:T.mi+k,on:0,dur:S.takte[T.mi+k].len,zeile:svg});
           delete silben[i+'/1'];delete laeuft[i+'/1'];delete laeuft[i+'/2'];
         }
-        x+=tw;linie(x,y0,x,y1);continue;
+        x+=tw;
+        if(T.mi+T.pause===S.takte.length){linie(x-6,y0,x-6,y1);linie(x-1.5,y0,x-1.5,y1,3)}else linie(x,y0,x,y1);
+        continue;
       }
       if(info.fine||info.dacapo)el(svg,'text',{x:x+tw-4,y:y0-20,'text-anchor':'end','font-size':13,'font-style':'italic','font-weight':700},info.fine?'Fine':'Da capo al Fine');
       if(info.volta){
         el(svg,'path',{d:`M${x+18} ${y0-20}v-11H${x+tw-6}`,fill:'none',stroke:'#222'});
         el(svg,'text',{x:x+23,y:y0-21,'font-size':12,'font-weight':700},info.volta+'.');
       }
-      if(info.forward){linie(x+2,y0,x+2,y1,3);linie(x+6,y0,x+6,y1)}
+      if(info.forward){linie(x+1.5,y0,x+1.5,y1,3);linie(x+6,y0,x+6,y1);for(const i of sicht)for(const d of [12,20])el(svg,'circle',{cx:x+11,cy:oben[i]+d,r:2})}
       for(const i of sicht){
         const y=oben[i], alle=(S.parts[i].measures[T.mi]?.noten||[]);
         const zweiStimmen=new Set(alle.map(n=>n.voice)).size>1;
@@ -440,7 +444,10 @@ function baue(){
       if(n.tieStop&&offen[k]){offen[k].dur+=n.dur;if(!n.tieStart)delete offen[k];continue}
       const e={t:f.start+n.on,dur:n.dur,midi:n.midi,part:i};ereig.push(e);
       if(n.triller&&S.trillerVorschlag){ // kurzer Vorschlag von oben, dann die Hauptnote
-        const v=n.dur/3;ereig.push({t:e.t,dur:v,midi:n.ober,part:i});e.t+=v;e.dur-=v;
+        const vor=(midi,v)=>{ereig.push({t:e.t,dur:v,midi,part:i});e.t+=v;e.dur-=v};
+        if(S.trillerVorschlag!=='nachWert')vor(n.ober,n.dur/3);
+        else if(n.type==='quarter')vor(n.ober,.5); // Viertel: Achtel-Vorschlag
+        else{vor(n.ober,.125);vor(n.midi,.125);vor(n.ober,.125)} // Achtel: Triller in Zweiunddreißigsteln
       }
       if(n.tieStart)offen[k]=e;
     }
@@ -610,7 +617,7 @@ async function waehle(i){
     let xml=window.EINGEBETTET?.[st.datei];
     if(!xml){const a=await fetch(st.datei);if(!a.ok)throw Error('Datei nicht gefunden.');xml=await a.text()}
     lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo,st.eng);
-    S.trillerVorschlag=!!st.trillerVorschlag;
+    S.trillerVorschlag=st.trillerVorschlag||false;
     try{localStorage.setItem('stueck',i)}catch(e){}
   }catch(x){$('titel').textContent='Das Stück konnte nicht geladen werden. '+x.message}
 }
