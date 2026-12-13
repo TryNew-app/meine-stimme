@@ -62,7 +62,7 @@ const STUECKE=[
   {teil:'Teil 1',titel:'WO 9 – Ach mein herzliebes Jesulein',datei:'noten/wo-09.musicxml'},
   {teil:'Teil 2',titel:'WO 12 – Brich an, o schönes Morgenlicht',datei:'noten/wo-12.musicxml'},
   {teil:'Teil 2',titel:'WO 17 – Schaut hin, dort liegt im finstern Stall',datei:'noten/wo-17.musicxml'},
-  {teil:'Teil 2',titel:'WO 21 – Ehre sei Gott in der Höhe',datei:'noten/wo-21.musicxml'},
+  {teil:'Teil 2',titel:'WO 21 – Ehre sei Gott in der Höhe',datei:'noten/wo-21.musicxml',eng:true},
   {teil:'Teil 2',titel:'WO 23 – Wir singen dir in deinem Heer',datei:'noten/wo-23.musicxml'},
   {teil:'Teil 6',titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
 ];
@@ -166,9 +166,9 @@ function zeichne(){
   const takte=S.takte.map((T,mi)=>{
     const zeiten=[...new Set(sicht.flatMap(i=>(S.parts[i].measures[mi]?.noten||[]).map(n=>n.on)))].sort((a,b)=>a-b);
     const w=zeiten.map((z,k)=>{
-      const d=(zeiten[k+1]??T.len)-z; let m=22+22*Math.sqrt(d);
+      const d=(zeiten[k+1]??T.len)-z; let m=S.eng?11+15*Math.sqrt(d):22+22*Math.sqrt(d);
       for(const i of sicht)for(const n of S.parts[i].measures[mi]?.noten||[])if(n.on===z){
-        for(const l of n.lyrics)m=Math.max(m,breite(l.text)+12);
+        for(const l of n.lyrics)m=Math.max(m,breite(l.text)+(S.eng?7:12));
         if(n.acc)m+=4;
       }
       return m;
@@ -569,8 +569,8 @@ const kopfhoehe=()=>document.documentElement.style.setProperty('--kopf',document
 addEventListener('resize',kopfhoehe);
 function tempotext(){$('tempotext').textContent=`♩ = ${Math.round(bpm())} (${$('tempo').value} %)`}
 function neuStart(){const lief=spielt;halt();baue();if(lief)start()}
-function lade(xml,tempo){
-  const neu=lies(xml);if(tempo)neu.tempo=tempo;
+function lade(xml,tempo,eng){
+  const neu=lies(xml);if(tempo)neu.tempo=tempo;neu.eng=eng;
   if(S){halt()}
   const alt=S||{};S=neu;S.comp=alt.comp;S.quellen=alt.quellen;aus=[];pos=0;letzteZeile=null;
   S.laut=S.parts.map(p=>p.chor?65:25);
@@ -596,7 +596,7 @@ async function waehle(i){
   try{
     let xml=window.EINGEBETTET?.[st.datei];
     if(!xml){const a=await fetch(st.datei);if(!a.ok)throw Error('Datei nicht gefunden.');xml=await a.text()}
-    lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo);
+    lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo,st.eng);
     S.trillerVorschlag=!!st.trillerVorschlag;
     try{localStorage.setItem('stueck',i)}catch(e){}
   }catch(x){$('titel').textContent='Das Stück konnte nicht geladen werden. '+x.message}
