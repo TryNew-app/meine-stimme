@@ -69,7 +69,7 @@ const STUECKE=[
   {teil:'Teil 2',titel:'WO 2.21 – Ehre sei Gott in der Höhe',datei:'noten/wo-21.musicxml',eng:true},
   {teil:'Teil 2',titel:'WO 2.23 – Wir singen dir in deinem Heer',datei:'noten/wo-23.musicxml'},
   {teil:'Teil 3',titel:'WO 3.24 – Herrscher des Himmels, erhöre das Lallen',datei:'noten/wo-24.musicxml'},
-  {teil:'Teil 3',titel:'WO 3.26 – Lasset uns nun gehen gen Bethlehem',datei:'noten/wo-26.musicxml',tempo:100},
+  {teil:'Teil 3',titel:'WO 3.26 – Lasset uns nun gehen gen Bethlehem',datei:'noten/wo-26.musicxml',tempo:100,triller:{14:'prall',27:'oben'}},
   {teil:'Teil 3',titel:'WO 3.28 – Dies hat er alles uns getan',datei:'noten/wo-28.musicxml',tempo:60},
   {teil:'Teil 3',titel:'WO 3.33 – Ich will dich mit Fleiß bewahren',datei:'noten/wo-33.musicxml',tempo:90},
   {teil:'Teil 3',titel:'WO 3.35 – Seid froh dieweil',datei:'noten/wo-35.musicxml',tempo:75},
@@ -462,8 +462,13 @@ function baue(){
       const k=n.voice+':'+n.midi;
       if(n.tieStop&&offen[k]){offen[k].dur+=n.dur;if(!n.tieStart)delete offen[k];continue}
       const e={t:f.start+n.on,dur:Math.min(n.dur,(f.bis??Infinity)-n.on),midi:n.midi,part:i,solo:n.solo};ereig.push(e);
-      if(n.triller&&S.trillerVorschlag){ // kurzer Vorschlag von oben, dann die Hauptnote
-        const vor=(midi,v)=>{ereig.push({t:e.t,dur:v,midi,part:i});e.t+=v;e.dur-=v};
+      const vor=(midi,v)=>{ereig.push({t:e.t,dur:v,midi,part:i});e.t+=v;e.dur-=v};
+      const art=n.triller&&S.triller?.[S.takte[f.mi].nr];
+      if(art==='prall'){vor(n.midi,.125);vor(n.ober,.125)} // Pralltriller: Haupt, oben, Haupt
+      else if(art==='oben'){ // Triller von oben in Zweiunddreißigsteln, Schluss auf der Hauptnote
+        for(let k=0;e.dur>.375+1e-9;k++)vor(k%2?n.midi:n.ober,.125);
+      }
+      else if(n.triller&&S.trillerVorschlag){ // kurzer Vorschlag von oben, dann die Hauptnote
         if(S.trillerVorschlag!=='nachWert')vor(n.ober,n.dur/3);
         else if(n.type==='quarter')vor(n.ober,.25); // Viertel: Sechzehntel-Vorschlag
         else{vor(n.ober,.125);vor(n.midi,.125);vor(n.ober,.125)} // Achtel: Triller in Zweiunddreißigsteln
@@ -640,6 +645,7 @@ async function waehle(i){
     if(!xml){const a=await fetch(st.datei);if(!a.ok)throw Error('Datei nicht gefunden.');xml=await a.text()}
     lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo,st.eng);
     S.trillerVorschlag=st.trillerVorschlag||false;
+    S.triller=st.triller||{}; // Verzierung je Takt
     try{localStorage.setItem('stueck',i)}catch(e){}
   }catch(x){$('titel').textContent='Das Stück konnte nicht geladen werden. '+x.message}
 }
