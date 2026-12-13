@@ -446,7 +446,7 @@ function baue(){
       if(n.triller&&S.trillerVorschlag){ // kurzer Vorschlag von oben, dann die Hauptnote
         const vor=(midi,v)=>{ereig.push({t:e.t,dur:v,midi,part:i});e.t+=v;e.dur-=v};
         if(S.trillerVorschlag!=='nachWert')vor(n.ober,n.dur/3);
-        else if(n.type==='quarter')vor(n.ober,.5); // Viertel: Achtel-Vorschlag
+        else if(n.type==='quarter')vor(n.ober,.25); // Viertel: Sechzehntel-Vorschlag
         else{vor(n.ober,.125);vor(n.midi,.125);vor(n.ober,.125)} // Achtel: Triller in Zweiunddreißigsteln
       }
       if(n.tieStart)offen[k]=e;
