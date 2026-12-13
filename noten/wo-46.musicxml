@@ -1,15 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
+<?xml version='1.0' encoding='UTF-8'?>
 <score-partwise version="3.1">
   <identification>
     <encoding>
       <software>MuseScore 3.6.2</software>
       <encoding-date>2026-12-13</encoding-date>
-      <supports element="accidental" type="yes"/>
-      <supports element="beam" type="yes"/>
-      <supports element="print" attribute="new-page" type="no"/>
-      <supports element="print" attribute="new-system" type="no"/>
-      <supports element="stem" type="yes"/>
+      <supports element="accidental" type="yes" />
+      <supports element="beam" type="yes" />
+      <supports element="print" attribute="new-page" type="no" />
+      <supports element="print" attribute="new-system" type="no" />
+      <supports element="stem" type="yes" />
       </encoding>
     </identification>
   <defaults>
@@ -27,8 +26,8 @@
         <bottom-margin>85</bottom-margin>
         </page-margins>
       </page-layout>
-    <word-font font-family="Edwin" font-size="10"/>
-    <lyric-font font-family="Edwin" font-size="10"/>
+    <word-font font-family="Edwin" font-size="10" />
+    <lyric-font font-family="Edwin" font-size="10" />
     </defaults>
   <part-list>
     <part-group type="start" number="1">
@@ -41,7 +40,7 @@ Violino I.</part-name>
       <score-instrument id="P1-I1">
         <instrument-name>Midi_74</instrument-name>
         </score-instrument>
-      <midi-device id="P1-I1" port="1"></midi-device>
+      <midi-device id="P1-I1" port="1" />
       <midi-instrument id="P1-I1">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
@@ -55,7 +54,7 @@ Violino II.</part-name>
       <score-instrument id="P2-I1">
         <instrument-name>Midi_71</instrument-name>
         </score-instrument>
-      <midi-device id="P2-I1" port="1"></midi-device>
+      <midi-device id="P2-I1" port="1" />
       <midi-instrument id="P2-I1">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
@@ -69,7 +68,7 @@ Viola.</part-name>
       <score-instrument id="P3-I1">
         <instrument-name>Midi_70</instrument-name>
         </score-instrument>
-      <midi-device id="P3-I1" port="1"></midi-device>
+      <midi-device id="P3-I1" port="1" />
       <midi-instrument id="P3-I1">
         <midi-channel>3</midi-channel>
         <midi-program>1</midi-program>
@@ -82,7 +81,7 @@ Viola.</part-name>
       <score-instrument id="P4-I1">
         <instrument-name>Midi_59</instrument-name>
         </score-instrument>
-      <midi-device id="P4-I1" port="1"></midi-device>
+      <midi-device id="P4-I1" port="1" />
       <midi-instrument id="P4-I1">
         <midi-channel>4</midi-channel>
         <midi-program>1</midi-program>
@@ -96,7 +95,7 @@ Organo.</part-name>
       <score-instrument id="P5-I1">
         <instrument-name>Midi_20</instrument-name>
         </score-instrument>
-      <midi-device id="P5-I1" port="1"></midi-device>
+      <midi-device id="P5-I1" port="1" />
       <midi-instrument id="P5-I1">
         <midi-channel>5</midi-channel>
         <midi-program>49</midi-program>
@@ -104,7 +103,7 @@ Organo.</part-name>
         <pan>0</pan>
         </midi-instrument>
       </score-part>
-    <part-group type="stop" number="1"/>
+    <part-group type="stop" number="1" />
     </part-list>
   <part id="P1">
     <measure number="1" width="171.58">
@@ -139,7 +138,7 @@ Organo.</part-name>
             <per-minute>52</per-minute>
             </metronome>
           </direction-type>
-        <sound tempo="52"/>
+        <sound tempo="52" />
         </direction>
       <direction placement="above">
         <direction-type>
@@ -200,7 +199,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-y="-45.41" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -242,7 +241,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="69.80" default-y="-15.00">
@@ -313,7 +312,7 @@ Organo.</part-name>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" default-y="7.05" relative-y="5.00"/>
+          <fermata type="upright" default-y="7.05" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="9.02" default-y="-45.41" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -321,7 +320,7 @@ Organo.</part-name>
           </lyric>
         </note>
       <note>
-        <rest/>
+        <rest />
         <duration>4</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -440,7 +439,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-45.41" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -531,7 +530,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-45.41" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -549,7 +548,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       </measure>
@@ -565,7 +564,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-y="-45.41" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -594,7 +593,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="143.48" default-y="-20.00">
@@ -607,7 +606,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-45.41" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -682,7 +681,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-45.41" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -745,7 +744,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-45.41" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -805,10 +804,10 @@ Organo.</part-name>
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot/>
+        <dot />
         <stem>down</stem>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-y="-45.41" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -838,7 +837,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="76.75" default-y="-10.00">
@@ -892,21 +891,15 @@ Organo.</part-name>
         <duration>12</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot/>
+        <dot />
         <stem>up</stem>
         <notations>
-          <fermata type="upright" default-y="7.05" relative-y="5.00"/>
+          <fermata type="upright" default-y="7.05" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-45.41" relative-y="-30.00">
           <syllabic>end</syllabic>
           <text>gen!</text>
           </lyric>
-        </note>
-      <note>
-        <rest/>
-        <duration>4</duration>
-        <voice>1</voice>
-        <type>quarter</type>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -963,7 +956,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-56.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -1015,7 +1008,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="152.95" default-y="-174.40">
@@ -1118,7 +1111,7 @@ Organo.</part-name>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="9.02" default-y="-56.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -1126,7 +1119,7 @@ Organo.</part-name>
           </lyric>
         </note>
       <note>
-        <rest/>
+        <rest />
         <duration>4</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -1174,7 +1167,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-56.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -1193,7 +1186,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="129.89" default-y="-164.40">
@@ -1208,7 +1201,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-56.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -1227,7 +1220,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="200.18" default-y="-174.40">
@@ -1241,7 +1234,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-56.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -1261,7 +1254,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       </measure>
@@ -1344,7 +1337,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" default-y="3.30" relative-y="5.00"/>
+          <fermata type="upright" default-y="3.30" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-56.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -1465,7 +1458,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-y="-56.88" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -1521,7 +1514,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="143.48" default-y="-164.40">
@@ -1535,7 +1528,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" default-y="3.30" relative-y="5.00"/>
+          <fermata type="upright" default-y="3.30" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-56.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -1580,7 +1573,7 @@ Organo.</part-name>
         <duration>6</duration>
         <voice>1</voice>
         <type>quarter</type>
-        <dot/>
+        <dot />
         <stem>up</stem>
         <lyric number="1" default-x="6.50" default-y="-56.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -1628,7 +1621,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" default-y="11.51" relative-y="5.00"/>
+          <fermata type="upright" default-y="11.51" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-56.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -1705,7 +1698,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-56.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -1732,12 +1725,12 @@ Organo.</part-name>
           <octave>4</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         <lyric number="1" default-y="-56.88" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -1752,12 +1745,12 @@ Organo.</part-name>
           <octave>4</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="67.07" default-y="-164.40">
@@ -1819,12 +1812,12 @@ Organo.</part-name>
           <octave>4</octave>
           </pitch>
         <duration>4</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -1835,13 +1828,13 @@ Organo.</part-name>
           <octave>4</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="45.50" default-y="-174.40">
@@ -1879,7 +1872,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-y="-56.88" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -1897,7 +1890,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       </measure>
@@ -1910,21 +1903,15 @@ Organo.</part-name>
         <duration>12</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot/>
+        <dot />
         <stem>up</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-56.88" relative-y="-30.00">
           <syllabic>end</syllabic>
           <text>gen!</text>
           </lyric>
-        </note>
-      <note>
-        <rest/>
-        <duration>4</duration>
-        <voice>1</voice>
-        <type>quarter</type>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -2034,7 +2021,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-y="-61.09" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -2063,7 +2050,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-61.09" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -2150,7 +2137,7 @@ Organo.</part-name>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="9.02" default-y="-61.09" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -2158,7 +2145,7 @@ Organo.</part-name>
           </lyric>
         </note>
       <note>
-        <rest/>
+        <rest />
         <duration>4</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -2219,7 +2206,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-61.09" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -2237,7 +2224,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="200.18" default-y="-294.80">
@@ -2266,7 +2253,7 @@ Organo.</part-name>
         <type>eighth</type>
         <stem>down</stem>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-61.09" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -2283,7 +2270,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="120.43" default-y="-284.80">
@@ -2312,7 +2299,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-61.09" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -2412,8 +2399,8 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
-          <slur type="start" placement="above" number="2"/>
+          <slur type="start" placement="below" number="1" />
+          <slur type="start" placement="above" number="2" />
           </notations>
         <lyric number="1" default-y="-61.09" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -2431,7 +2418,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">continue</beam>
         <notations>
-          <slur type="stop" number="2"/>
+          <slur type="stop" number="2" />
           </notations>
         </note>
       <note default-x="85.82" default-y="-289.80">
@@ -2446,7 +2433,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">continue</beam>
         <notations>
-          <slur type="start" placement="above" number="2"/>
+          <slur type="start" placement="above" number="2" />
           </notations>
         </note>
       <note default-x="115.28" default-y="-284.80">
@@ -2462,8 +2449,8 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
-          <slur type="stop" number="2"/>
+          <slur type="stop" number="1" />
+          <slur type="stop" number="2" />
           </notations>
         </note>
       <note default-x="143.48" default-y="-279.80">
@@ -2476,7 +2463,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-61.09" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -2511,7 +2498,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-61.09" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -2530,7 +2517,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="81.95" default-y="-284.80">
@@ -2544,7 +2531,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-y="-61.09" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -2562,7 +2549,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="157.05" default-y="-274.80">
@@ -2576,7 +2563,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" default-y="4.20" relative-y="5.00"/>
+          <fermata type="upright" default-y="4.20" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-61.09" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -2650,7 +2637,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" default-y="7.05" relative-y="5.00"/>
+          <fermata type="upright" default-y="7.05" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-61.09" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -2722,12 +2709,12 @@ Organo.</part-name>
           <octave>4</octave>
           </pitch>
         <duration>8</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         <lyric number="1" default-y="-61.09" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -2742,13 +2729,13 @@ Organo.</part-name>
           <octave>4</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="45.50" default-y="-289.80">
@@ -2849,21 +2836,15 @@ Organo.</part-name>
         <duration>12</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot/>
+        <dot />
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-61.09" relative-y="-30.00">
           <syllabic>end</syllabic>
           <text>gen!</text>
           </lyric>
-        </note>
-      <note>
-        <rest/>
-        <duration>4</duration>
-        <voice>1</voice>
-        <type>quarter</type>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -2971,12 +2952,12 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>4</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       </measure>
@@ -2987,13 +2968,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="47.49" default-y="-420.19">
@@ -3088,7 +3069,7 @@ Organo.</part-name>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="9.02" default-y="-41.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -3096,7 +3077,7 @@ Organo.</part-name>
           </lyric>
         </note>
       <note>
-        <rest/>
+        <rest />
         <duration>4</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -3129,7 +3110,7 @@ Organo.</part-name>
         <accidental>sharp</accidental>
         <stem>down</stem>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-y="-41.88" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -3153,13 +3134,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>eighth</type>
         <accidental>sharp</accidental>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         </note>
       <note default-x="129.89" default-y="-430.19">
@@ -3169,13 +3150,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>down</stem>
         <notations>
-          <tied type="stop"/>
-          <slur type="stop" number="1"/>
+          <tied type="stop" />
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="157.12" default-y="-425.19">
@@ -3275,7 +3256,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-41.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -3390,7 +3371,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-41.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -3408,7 +3389,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       </measure>
@@ -3425,7 +3406,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-41.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -3453,7 +3434,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="143.48" default-y="-430.19">
@@ -3466,7 +3447,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-41.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -3552,7 +3533,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" default-y="3.30" relative-y="5.00"/>
+          <fermata type="upright" default-y="3.30" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-41.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -3628,7 +3609,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-41.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -3657,12 +3638,12 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>8</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         <lyric number="1" default-y="-41.88" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -3675,13 +3656,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         </note>
       <note default-x="193.26" default-y="-425.19">
@@ -3736,7 +3717,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-y="-41.88" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -3755,7 +3736,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="76.75" default-y="-425.19">
@@ -3770,7 +3751,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="above" number="1"/>
+          <slur type="start" placement="above" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-41.88" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -3788,7 +3769,7 @@ Organo.</part-name>
         <stem>down</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       <note default-x="123.27" default-y="-435.19">
@@ -3802,7 +3783,7 @@ Organo.</part-name>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1"/>
+          <slur type="start" placement="below" number="1" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-41.88" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -3830,7 +3811,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <slur type="stop" number="1"/>
+          <slur type="stop" number="1" />
           </notations>
         </note>
       </measure>
@@ -3843,21 +3824,15 @@ Organo.</part-name>
         <duration>12</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot/>
+        <dot />
         <stem>up</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         <lyric number="1" default-x="8.77" default-y="-41.88" relative-y="-30.00">
           <syllabic>single</syllabic>
           <text>gen!</text>
           </lyric>
-        </note>
-      <note>
-        <rest/>
-        <duration>4</duration>
-        <voice>1</voice>
-        <type>quarter</type>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>
@@ -3973,12 +3948,12 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>4</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-43.17" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -3993,13 +3968,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-43.17" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -4130,11 +4105,11 @@ Organo.</part-name>
         <type>half</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         </note>
       <note>
-        <rest/>
+        <rest />
         <duration>4</duration>
         <voice>1</voice>
         <type>quarter</type>
@@ -4196,13 +4171,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>eighth</type>
         <accidental>sharp</accidental>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-43.17" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -4220,13 +4195,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-43.17" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -4357,7 +4332,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         </note>
       <note default-x="221.13" default-y="-543.64">
@@ -4544,7 +4519,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         </note>
       <note default-x="189.05" default-y="-578.64">
@@ -4622,7 +4597,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <fermata type="upright" default-y="3.30" relative-y="5.00"/>
+          <fermata type="upright" default-y="3.30" relative-y="5.00" />
           </notations>
         </note>
       <note default-x="201.36" default-y="-553.64">
@@ -4702,7 +4677,7 @@ Organo.</part-name>
         <type>quarter</type>
         <stem>down</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
         </note>
       <note default-x="212.84" default-y="-578.64">
@@ -4723,12 +4698,12 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>8</duration>
-        <tie type="start"/>
+        <tie type="start" />
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
         <notations>
-          <tied type="start"/>
+          <tied type="start" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-43.17" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -4749,13 +4724,13 @@ Organo.</part-name>
           <octave>3</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop"/>
+        <tie type="stop" />
         <voice>1</voice>
         <type>eighth</type>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop"/>
+          <tied type="stop" />
           </notations>
         <lyric number="1" default-x="6.50" default-y="-43.17" relative-y="-30.00">
           <syllabic>single</syllabic>
@@ -4923,17 +4898,11 @@ Organo.</part-name>
         <duration>12</duration>
         <voice>1</voice>
         <type>half</type>
-        <dot/>
+        <dot />
         <stem>up</stem>
         <notations>
-          <fermata type="upright" relative-y="5.00"/>
+          <fermata type="upright" relative-y="5.00" />
           </notations>
-        </note>
-      <note>
-        <rest/>
-        <duration>4</duration>
-        <voice>1</voice>
-        <type>quarter</type>
         </note>
       <barline location="right">
         <bar-style>light-heavy</bar-style>

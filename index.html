@@ -31,6 +31,8 @@ main{max-width:1340px;margin:16px auto;padding:0 16px;display:flex;gap:16px;alig
 #blatt{background:#fff;border-radius:10px;padding:12px;box-shadow:0 1px 6px #0001}
 #blatt svg{display:block;width:100%;height:auto}
 #titel{font-size:17px;font-weight:600;margin:4px 6px 8px}
+.tempo{display:flex;flex-direction:column;align-items:center;gap:2px}
+#t100{font-size:12px;padding:2px 12px;min-height:26px}
 .quelle{font-size:11px;line-height:1.4;color:#777;margin:8px 4px 0}.quelle a{color:inherit}
 #klavierinfo:not(:empty){margin-bottom:10px}
 .klick{fill:transparent;cursor:pointer}
@@ -43,7 +45,7 @@ main{max-width:1340px;margin:16px auto;padding:0 16px;display:flex;gap:16px;alig
  <h1>Meine Stimme</h1>
  <select id="werk" aria-label="Stück"></select>
  <button id="play">▶ Start</button><button id="stop">■ Zum Anfang</button>
- <label>Tempo <input id="tempo" type="range" min="30" max="160" value="100" style="width:170px"> <b id="tempotext"></b></label>
+ <div class="tempo"><label>Tempo <input id="tempo" type="range" min="30" max="160" value="100" style="width:170px"> <b id="tempotext"></b></label><button id="t100" title="Zurück zum normalen Tempo">100 %</button></div>
  <div class="kasten">
  <label><input id="schleife" type="checkbox"> Wiederholen: Takt</label>
  <input id="von" type="number" min="0"> bis <input id="bis" type="number" min="0">
@@ -68,8 +70,8 @@ const STUECKE=[
   {teil:'Teil 2',titel:'WO 23 – Wir singen dir in deinem Heer',datei:'noten/wo-23.musicxml'},
   {teil:'Teil 4',titel:'WO 36 – Fallt mit Danken, fallt mit Loben',datei:'noten/wo-36.musicxml',trillerVorschlag:'nachWert'},
   {teil:'Teil 4',titel:'WO 42 – Jesus, richte mein Beginnen',datei:'noten/wo-42.musicxml'},
-  {teil:'Teil 5',titel:'WO 43 – Ehre sei dir, Gott, gesungen',datei:'noten/wo-43.musicxml'},
-  {teil:'Teil 5',titel:'WO 45 – Wo ist der neugeborne König der Jüden',datei:'noten/wo-45.musicxml'},
+  {teil:'Teil 5',titel:'WO 43 – Ehre sei dir, Gott, gesungen',datei:'noten/wo-43.musicxml',tempo:90},
+  {teil:'Teil 5',titel:'WO 45 – Wo ist der neugeborne König der Jüden',datei:'noten/wo-45.musicxml',tempo:65},
   {teil:'Teil 5',titel:'WO 46 – Dein Glanz all Finsternis verzehrt',datei:'noten/wo-46.musicxml'},
   {teil:'Teil 5',titel:'WO 53 – Zwar ist solche Herzensstube',datei:'noten/wo-53.musicxml'},
   {teil:'Teil 6',titel:'WO 54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'}
@@ -130,6 +132,7 @@ function lies(xml){
             tieStart:!!c.querySelector('tie[type=start]'),tieStop:!!c.querySelector('tie[type=stop]'),
             slurStart:!!c.querySelector('slur[type=start]'),slurStop:!!c.querySelector('slur[type=stop]'),
             fermata:!!c.querySelector('fermata'),triller:!!c.querySelector('trill-mark'),beam:t(c,'beam[number="1"]'),beam2:t(c,'beam[number="2"]'),
+            solo:c.hasAttribute('data-solo'),ueber:c.getAttribute('data-solo'),
             lyrics:[...c.querySelectorAll('lyric')].map(l=>({v:+l.getAttribute('number')||1,text:t(l,'text'),syl:t(l,'syllabic')}))};
           if(p){const st=t(p,'step'),o=+t(p,'octave'),al=+t(p,'alter')||0;
             n.midi=12*(o+1)+HALB[st]+al; n.dia=7*o+STUFE[st];n.alter=al;
@@ -202,7 +205,7 @@ function zeichne(){
   const laeuft={}; // Stimme/Strophe, deren Silbe noch gesungen wird
   zeilen.forEach((zeile,zi)=>{
     const verse=i=>Math.max(1,...zeile.flatMap(T=>(S.parts[i].measures[T.mi]?.noten||[]).flatMap(n=>n.lyrics.map(l=>l.v))));
-    let h=34; const oben={};
+    let h=zeile.some(T=>S.takte[T.mi].fine)?52:34; const oben={};
     for(const i of sicht){oben[i]=h; h+=4*G+38+verse(i)*16+16}
     const svg=el(box,'svg',{viewBox:`0 0 ${W} ${h}`,color:'#222',fill:'#222'});
     const hoehe={};for(const i of sicht)hoehe[i]=[oben[i]-18,oben[i]+4*G+30+verse(i)*16];
@@ -234,7 +237,7 @@ function zeichne(){
       const tw=T.breite*f, X={}; let xx=x+12*f;
       T.zeiten.forEach((z,k)=>{X[z]=xx+5;xx+=T.w[k]*f});
       if(!T.pause){S.lagen[T.mi]={svg,hoehe,punkte:T.zeiten.map(z=>[z,X[z]]),ende:x+tw+8};flaechen.push([x,tw,T.mi])}
-      el(svg,'text',{x:x+2,y:y0-20,'font-size':11,fill:'#888'},S.takte[T.mi].nr);
+      el(svg,'text',{x:x+2,y:y0-(S.takte[T.mi].fine?42:20),'font-size':11,fill:'#888'},S.takte[T.mi].nr);
       const info=S.takte[T.mi];
       if(T.pause){
         for(let k=0;k<T.pause;k++)S.lagen[T.mi+k]={svg,hoehe,punkte:[[0,x+14+(tw-28)*k/T.pause]],ende:x+14+(tw-28)*(k+1)/T.pause};
@@ -251,7 +254,7 @@ function zeichne(){
         if(T.mi+T.pause===S.takte.length){linie(x-6,y0,x-6,y1);linie(x-1.5,y0,x-1.5,y1,3)}else linie(x,y0,x,y1);
         continue;
       }
-      if(info.fine||info.dacapo)el(svg,'text',{x:x+tw-4,y:y0-20,'text-anchor':'end','font-size':13,'font-style':'italic','font-weight':700},info.fine?'Fine':'Da capo al Fine');
+      if(info.fine||info.dacapo)el(svg,'text',{x:info.fine?X[T.zeiten[0]]:x+tw-4,y:info.fine?y0-30:y0-20,'text-anchor':info.fine?'middle':'end','font-size':13,'font-style':'italic','font-weight':700},info.fine?'Fine':'Da capo al Fine');
       if(info.volta){
         el(svg,'path',{d:`M${x+18} ${y0-20}v-11H${x+tw-6}`,fill:'none',stroke:'#222'});
         el(svg,'text',{x:x+23,y:y0-21,'font-size':12,'font-weight':700},info.volta+'.');
@@ -309,6 +312,7 @@ function zeichne(){
               if(n[art+'Stop']){bogen(offen[key]||{x:kopf-6,y:cy},{x:cx,y:cy},hoch);delete offen[key]}
               if(n[art+'Start'])offen[key]={x:cx,y:cy,hoch};
             }
+            if(n.ueber)el(ng,'text',{x:cx-5,y:y-9,'font-size':13,'font-style':'italic','font-weight':700},n.ueber);
             // Text
             if(n.lyrics.length)for(const v of [1,2])if(!n.lyrics.some(l=>l.v===v))delete laeuft[i+'/'+v];
             for(const v of [1,2]){
@@ -450,7 +454,7 @@ function baue(){
       if(n.rest||n.on>=f.bis)continue;
       const k=n.voice+':'+n.midi;
       if(n.tieStop&&offen[k]){offen[k].dur+=n.dur;if(!n.tieStart)delete offen[k];continue}
-      const e={t:f.start+n.on,dur:Math.min(n.dur,(f.bis??Infinity)-n.on),midi:n.midi,part:i};ereig.push(e);
+      const e={t:f.start+n.on,dur:Math.min(n.dur,(f.bis??Infinity)-n.on),midi:n.midi,part:i,solo:n.solo};ereig.push(e);
       if(n.triller&&S.trillerVorschlag){ // kurzer Vorschlag von oben, dann die Hauptnote
         const vor=(midi,v)=>{ereig.push({t:e.t,dur:v,midi,part:i});e.t+=v;e.dur-=v};
         if(S.trillerVorschlag!=='nachWert')vor(n.ober,n.dur/3);
@@ -476,7 +480,8 @@ function audio(){
     S.comp=begrenzer(ac);
   }
   ac.resume();
-  if(aus.length!==S.parts.length){aus=S.parts.map(()=>{const g=ac.createGain();g.connect(S.comp);return g});pegel()}
+  if(aus.length!==S.parts.length){aus=S.parts.map(()=>{const g=ac.createGain();g.connect(S.comp);return g});
+    aus.solo=ac.createGain();aus.solo.connect(S.comp);pegel()}
 }
 const wellen={};
 let ersatzWelle=null;
@@ -503,7 +508,7 @@ function plane(){
   const bis=jetzt()+.6/sek();
   while(naechste<ereig.length&&ereig[naechste].t<bis){
     const e=ereig[naechste++], ab=Math.max(e.t,startPos), wann=startZeit+(ab-startPos)*sek();
-    ton(e.midi,Math.max(wann,ac.currentTime),(e.t+e.dur-ab)*sek(),aus[e.part],art(S.parts[e.part]));
+    ton(e.midi,Math.max(wann,ac.currentTime),(e.t+e.dur-ab)*sek(),e.solo?aus.solo:aus[e.part],art(S.parts[e.part]));
   }
   if(jetzt()>=S.laenge){
     const wieder=$('schleife').checked;
@@ -567,7 +572,8 @@ function verstaerkung(p,wert){
   const x=wert/100, n=S.parts.filter(q=>!q.chor).length;
   return p.chor?3*x**1.5:x**1.3*(n>1?14/Math.sqrt(n):2.5);
 }
-function pegel(){S.parts.forEach((p,i)=>{if(aus[i])aus[i].gain.value=verstaerkung(p,S.laut[i])})}
+function pegel(){S.parts.forEach((p,i)=>{if(aus[i])aus[i].gain.value=verstaerkung(p,S.laut[i])});
+  const b=S.parts.findIndex(p=>!p.chor);if(aus.solo&&b>=0)aus.solo.gain.value=verstaerkung(S.parts[b],S.laut[b])}
 const chorIdx=()=>S.parts.map((p,i)=>i).filter(i=>S.parts[i].chor);
 function stimmen(){
   const z=$('stimmen');z.textContent='';
@@ -583,7 +589,7 @@ function stimmen(){
     const b=document.createElement('button');b.textContent=S.parts[i].name;b.className=S.meine===i?'an':'';
     b.onclick=()=>{
       S.meine=S.meine===i?null:i;
-      for(const k of chorIdx())S.laut[k]=S.meine==null?65:(k===S.meine?100:25);
+      for(const k of chorIdx())S.laut[k]=S.meine==null?65:(k===S.meine?50:25);
       stimmen();pegel();markiere();
     };
     regler(S.parts[i].name,b,S.laut[i],v=>S.laut[i]=v);
@@ -615,6 +621,7 @@ $('play').onclick=async()=>{
   if(S===stueck)start();
 };
 $('stop').onclick=()=>{halt();pos=0;markiere();scrollTo({top:0,behavior:'smooth'})};
+$('t100').onclick=e=>{e.target.blur();$('tempo').value=100;$('tempo').oninput()};
 $('tempo').oninput=()=>{if(spielt){const p=jetzt();halt();pos=p;tempotext();start()}else tempotext()};
 for(const id of ['schleife','von','bis'])$(id).onchange=()=>{if(id!=='schleife')$('schleife').checked=true;halt();pos=0;baue();markiere()};
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.type!=='number'){e.preventDefault();e.target.blur?.();$('play').click()}});
