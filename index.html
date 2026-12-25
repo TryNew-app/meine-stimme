@@ -56,6 +56,8 @@ body.startseite header,body.startseite main{display:none}body:not(.startseite) #
  <select id="werk" aria-label="Stück"></select>
  <button id="play">▶ Start</button><button id="stop">■ Zum Anfang</button>
  <div class="tempo"><label>Tempo <input id="tempo" type="range" min="30" max="160" value="100" style="width:170px"> <b id="tempotext"></b></label><button id="t100" title="Zurück zum normalen Tempo">100 %</button></div>
+ </div>
+<div class="zeile">
  <div class="kasten">
  <label><input id="schleife" type="checkbox"> Wiederholen: Takt</label>
  <input id="von" type="number" min="0"> bis <input id="bis" type="number" min="0">
@@ -92,7 +94,7 @@ const STUECKE=[
   {teil:'Teil 6',titel:'WO 6.54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'},
   {teil:'Teil 6',titel:'WO 6.59 – Ich steh an deiner Krippen hier',datei:'noten/wo-59.musicxml'},
   {teil:'Teil 6',titel:'WO 6.64 – Nun seid ihr wohl gerochen',datei:'noten/wo-64.musicxml'},
-  {werk:'jp',teil:'Freiberger Passion',titel:'JP 1 – Das Leiden unsres Herren (Eingangschor)',datei:'noten/jp-01.musicxml',tempo:85,dyn:true,kopf:'1. Eingangschor – Das Leiden unsres Herren Jesus Christus nach Johannes (Martin S. Müller)'}
+  {werk:'jp',teil:'Freiberger Passion',titel:'1 – Eingangschor',datei:'noten/jp-01.musicxml',tempo:85,dyn:true,kopf:'1. Eingangschor – Das Leiden unsres Herren Jesus Christus nach Johannes (Martin S. Müller)'}
 ];
 const WERKE=[
   {id:'wo',titel:'Weihnachtsoratorium 1 – 6',text:'Johann Sebastian Bach'},
