@@ -39,10 +39,19 @@ main{max-width:1340px;margin:16px auto;padding:0 16px;display:flex;gap:16px;alig
 .balken{fill:#4a90e2;opacity:.2;pointer-events:none}
 .note.spielt text{stroke:none}
 .note.spielt{fill:#d2451e;stroke:#d2451e}
-</style></head><body>
+#start{max-width:900px;margin:0 auto;padding:40px 16px}
+#start h1{font-size:28px;margin:0 0 6px}#start p{margin:0 0 24px;color:#666}
+.kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.kachel{display:block;text-align:left;background:#fff;border:1px solid #ddd;border-radius:14px;padding:24px 22px;min-height:130px;box-shadow:0 1px 6px #0001;font-size:15px;color:#555}
+.kachel b{display:block;font-size:20px;color:#222;margin-bottom:6px}
+.kachel:active{background:#eef3fb}
+body.startseite header,body.startseite main{display:none}body:not(.startseite) #start{display:none}
+#zurueck{padding:5px 11px}
+</style></head><body class="startseite">
+<div id="start"><h1>Meine Stimme</h1><p>Wähle ein Werk.</p><div class="kacheln" id="kacheln"></div></div>
 <header>
 <div class="zeile">
- <h1>Meine Stimme</h1>
+ <button id="zurueck" title="Zurück zur Übersicht">← Werke</button>
  <select id="werk" aria-label="Stück"></select>
  <button id="play">▶ Start</button><button id="stop">■ Zum Anfang</button>
  <div class="tempo"><label>Tempo <input id="tempo" type="range" min="30" max="160" value="100" style="width:170px"> <b id="tempotext"></b></label><button id="t100" title="Zurück zum normalen Tempo">100 %</button></div>
@@ -81,8 +90,15 @@ const STUECKE=[
   {teil:'Teil 5',titel:'WO 5.53 – Zwar ist solche Herzensstube',datei:'noten/wo-53.musicxml'},
   {teil:'Teil 6',titel:'WO 6.54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'},
   {teil:'Teil 6',titel:'WO 6.59 – Ich steh an deiner Krippen hier',datei:'noten/wo-59.musicxml'},
-  {teil:'Teil 6',titel:'WO 6.64 – Nun seid ihr wohl gerochen',datei:'noten/wo-64.musicxml'}
+  {teil:'Teil 6',titel:'WO 6.64 – Nun seid ihr wohl gerochen',datei:'noten/wo-64.musicxml'},
+  {werk:'jp',teil:'Freiberger Passion',titel:'JP 1 – Das Leiden unsres Herren (Eingangschor)',datei:'noten/jp-01.musicxml',tempo:60,kopf:'1. Eingangschor – Das Leiden unsres Herren Jesus Christus nach Johannes (Martin S. Müller)'}
 ];
+const WERKE=[
+  {id:'wo',titel:'Weihnachtsoratorium 1 – 6',text:'Johann Sebastian Bach'},
+  {id:'jp',titel:'Johannespassion – Freiberger Passion',text:'Martin S. Müller · nur Chor'}
+];
+STUECKE.forEach(st=>{st.werk=st.werk||'wo'});
+let werk='wo';
 const NS='http://www.w3.org/2000/svg';
 const STUFE={C:0,D:1,E:2,F:3,G:4,A:5,B:6}, HALB={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
 let S=null; // Stück
@@ -644,18 +660,41 @@ async function waehle(i){
     let xml=window.EINGEBETTET?.[st.datei];
     if(!xml){const a=await fetch(st.datei);if(!a.ok)throw Error('Datei nicht gefunden.');xml=await a.text()}
     lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo,st.eng);
+    if(st.kopf){S.titel=st.kopf;$('titel').textContent=st.kopf}
     S.trillerVorschlag=st.trillerVorschlag||false;
     S.triller=st.triller||{}; // Verzierung je Takt
-    try{localStorage.setItem('stueck',i)}catch(e){}
+    try{localStorage.setItem('stueck_'+st.werk,i)}catch(e){}
   }catch(x){$('titel').textContent='Das Stück konnte nicht geladen werden. '+x.message}
 }
-const gruppen={};
-STUECKE.forEach((st,i)=>{
-  if(!gruppen[st.teil]){gruppen[st.teil]=document.createElement('optgroup');gruppen[st.teil].label=st.teil;$('werk').append(gruppen[st.teil])}
-  gruppen[st.teil].append(new Option(st.titel,i));
-});
+function fuelleAuswahl(){
+  $('werk').textContent='';const gruppen={};
+  STUECKE.forEach((st,i)=>{
+    if(st.werk!==werk)return;
+    if(!gruppen[st.teil]){gruppen[st.teil]=document.createElement('optgroup');gruppen[st.teil].label=st.teil;$('werk').append(gruppen[st.teil])}
+    gruppen[st.teil].append(new Option(st.titel,i));
+  });
+}
 $('werk').onchange=e=>{e.target.blur();waehle(+e.target.value)};
-let zuletzt=0;try{zuletzt=+localStorage.getItem('stueck')||0}catch(e){}
+for(const w of WERKE){
+  const k=document.createElement('a');k.className='kachel';k.href='#'+w.id;
+  k.innerHTML='<b></b><span></span>';k.firstChild.textContent=w.titel;k.lastChild.textContent=w.text;
+  $('kacheln').append(k);
+}
+$('zurueck').onclick=()=>{location.hash=''};
+async function zeige(){
+  const id=location.hash.slice(1);
+  if(!WERKE.some(w=>w.id===id)){ // Startseite
+    if(spielt){halt();markiere()}
+    document.body.classList.add('startseite');document.title='Meine Stimme';return;
+  }
+  document.body.classList.remove('startseite');document.title=WERKE.find(w=>w.id===id).titel;
+  if(id!==werk||!$('werk').options.length){werk=id;fuelleAuswahl()}
+  let i=-1;try{i=+localStorage.getItem('stueck_'+werk)}catch(e){}
+  if(!(STUECKE[i]&&STUECKE[i].werk===werk))i=STUECKE.findIndex(st=>st.werk===werk);
+  if(S&&STUECKE[+$('werk').value]?.werk===werk&&S.geladen===werk){kopfhoehe();return}
+  await waehle(i);S.geladen=werk;klaengeLaden();
+}
+addEventListener('hashchange',zeige);
 // erst die Notenschrift laden, dann zeichnen
-document.fonts.load('32px Leland').finally(async()=>{await waehle(STUECKE[zuletzt]?zuletzt:0);if(S)klaengeLaden()});
+document.fonts.load('32px Leland').finally(zeige);
 </script></body></html>
