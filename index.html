@@ -6,13 +6,14 @@
 *{box-sizing:border-box}
 body{margin:0;background:#f4f2ee;color:#222;font:15px system-ui,Segoe UI,sans-serif}
 header{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;box-shadow:0 2px 8px #0001}
-.zeile{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;max-width:1308px;margin:0 auto}
+.zeile{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;max-width:1308px;margin:0 auto}
 .zeile+.zeile{margin-top:8px}
 h1{font-size:18px;margin:0 8px 0 0}
+.werkzeile{margin-bottom:8px}
 button{font:inherit;border:1px solid #bbb;background:#fff;border-radius:8px;padding:7px 13px;cursor:pointer}
 button.an{background:#2456a6;border-color:#2456a6;color:#fff}
 #play{min-width:110px;font-weight:600}
-select{font:inherit;padding:7px;border-radius:8px;border:1px solid #bbb;max-width:260px}
+select{font:inherit;padding:7px;border-radius:8px;border:1px solid #bbb;max-width:240px}
 input[type=number]{width:58px;font:inherit;padding:5px}
 input[type=range]{width:110px;vertical-align:middle}
 .stimme{display:flex;align-items:center;gap:6px;background:#f4f2ee;border-radius:10px;padding:4px 8px 4px 4px}
@@ -50,8 +51,8 @@ body.startseite header,body.startseite main{display:none}body:not(.startseite) #
 </style></head><body class="startseite">
 <div id="start"><h1>Meine Stimme</h1><p>Wähle ein Werk.</p><div class="kacheln" id="kacheln"></div></div>
 <header>
+<div class="zeile werkzeile"><button id="zurueck" title="Zurück zur Übersicht">← Werk</button><h1 id="werktitel"></h1></div>
 <div class="zeile">
- <button id="zurueck" title="Zurück zur Übersicht">← Werke</button>
  <select id="werk" aria-label="Stück"></select>
  <button id="play">▶ Start</button><button id="stop">■ Zum Anfang</button>
  <div class="tempo"><label>Tempo <input id="tempo" type="range" min="30" max="160" value="100" style="width:170px"> <b id="tempotext"></b></label><button id="t100" title="Zurück zum normalen Tempo">100 %</button></div>
@@ -641,7 +642,7 @@ function stimmen(){
     const b=document.createElement('button');b.textContent=S.parts[i].name;b.className=S.meine===i?'an':'';
     b.onclick=()=>{
       S.meine=S.meine===i?null:i;
-      for(const k of chorIdx())S.laut[k]=S.meine==null?65:(k===S.meine?50:25);
+      S.laut=S.parts.map((p,k)=>S.meine==null?50:(k===S.meine?67:33));
       stimmen();pegel();markiere();
     };
     regler(S.parts[i].name,b,S.laut[i],v=>S.laut[i]=v);
@@ -659,7 +660,7 @@ function lade(xml,tempo,eng,dyn){
   const neu=lies(xml);if(tempo)neu.tempo=tempo;neu.eng=eng;neu.dyn=dyn;
   if(S){halt()}
   const alt=S||{};S=neu;S.comp=alt.comp;S.quellen=alt.quellen;aus=[];pos=0;letzteZeile=null;
-  S.laut=S.parts.map(p=>p.chor?65:25);
+  S.laut=S.parts.map(()=>50);
   S.sicht=S.parts.map(p=>p.chor);S.meine=null;
   $('titel').textContent=S.titel;
   $('von').value=S.takte[0].nr;$('bis').value=S.takte.at(-1).nr;$('schleife').checked=false;$('tempo').value=100;
@@ -711,7 +712,7 @@ async function zeige(){
     if(spielt){halt();markiere()}
     document.body.classList.add('startseite');document.title='Meine Stimme';return;
   }
-  document.body.classList.remove('startseite');document.title=WERKE.find(w=>w.id===id).titel;
+  document.body.classList.remove('startseite');document.title=$('werktitel').textContent=WERKE.find(w=>w.id===id).titel;
   if(id!==werk||!$('werk').options.length){werk=id;fuelleAuswahl()}
   let i=-1;try{i=+localStorage.getItem('stueck_'+werk)}catch(e){}
   if(!(STUECKE[i]&&STUECKE[i].werk===werk))i=STUECKE.findIndex(st=>st.werk===werk);
