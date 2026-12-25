@@ -91,7 +91,7 @@ const STUECKE=[
   {teil:'Teil 6',titel:'WO 6.54 – Herr, wenn die stolzen Feinde schnauben',datei:'noten/wo-54.musicxml'},
   {teil:'Teil 6',titel:'WO 6.59 – Ich steh an deiner Krippen hier',datei:'noten/wo-59.musicxml'},
   {teil:'Teil 6',titel:'WO 6.64 – Nun seid ihr wohl gerochen',datei:'noten/wo-64.musicxml'},
-  {werk:'jp',teil:'Freiberger Passion',titel:'JP 1 – Das Leiden unsres Herren (Eingangschor)',datei:'noten/jp-01.musicxml',tempo:60,kopf:'1. Eingangschor – Das Leiden unsres Herren Jesus Christus nach Johannes (Martin S. Müller)'}
+  {werk:'jp',teil:'Freiberger Passion',titel:'JP 1 – Das Leiden unsres Herren (Eingangschor)',datei:'noten/jp-01.musicxml',tempo:85,dyn:true,kopf:'1. Eingangschor – Das Leiden unsres Herren Jesus Christus nach Johannes (Martin S. Müller)'}
 ];
 const WERKE=[
   {id:'wo',titel:'Weihnachtsoratorium 1 – 6',text:'Johann Sebastian Bach'},
@@ -132,6 +132,8 @@ function lies(xml){
           if(cl)clef={sign:t(cl,'sign'),line:+t(cl,'line')||2,okt:+t(cl,'clef-octave-change')||0};
         }else if(c.tagName==='direction'){
           const s=c.querySelector('sound[tempo]'); if(s&&!tempo)tempo=+s.getAttribute('tempo');
+          for(const d of c.querySelectorAll('dynamics>*'))(M.dyn||(M.dyn=[])).push({on:pos,text:d.tagName});
+          for(const k of c.querySelectorAll('wedge'))(M.keil||(M.keil=[])).push({on:pos,art:k.getAttribute('type')});
           const w=t(c,'words');
           if(/^fine\b/i.test(w))(takte[mi]||(takte[mi]={nr:m.getAttribute('number'),len:0})).fine=true;
           if(/^da capo/i.test(w))(takte[mi]||(takte[mi]={nr:m.getAttribute('number'),len:0})).dacapo=true;
@@ -225,11 +227,12 @@ function zeichne(){
   const zeilen=[[]]; let summe=0;
   for(const T of spalten){ if(summe+T.breite>W-kopf&&zeilen.at(-1).length){zeilen.push([]);summe=0} zeilen.at(-1).push(T);summe+=T.breite }
   S.marken=[];S.lagen=[];S.balken=null;
+  const keilOffen={}; // geöffnete Gabeln je Stimme
   const laeuft={}; // Stimme/Strophe, deren Silbe noch gesungen wird
   zeilen.forEach((zeile,zi)=>{
     const verse=i=>Math.max(1,...zeile.flatMap(T=>(S.parts[i].measures[T.mi]?.noten||[]).flatMap(n=>n.lyrics.map(l=>l.v))));
     let h=zeile.some(T=>S.takte[T.mi].fine)?52:34; const oben={};
-    for(const i of sicht){oben[i]=h; h+=4*G+38+verse(i)*16+16}
+    for(const i of sicht){oben[i]=h; h+=4*G+(S.dyn?52:38)+verse(i)*16+16}
     const svg=el(box,'svg',{viewBox:`0 0 ${W} ${h}`,color:'#222',fill:'#222'});
     const hoehe={};for(const i of sicht)hoehe[i]=[oben[i]-18,oben[i]+4*G+30+verse(i)*16];
     const flaechen=[];
@@ -250,7 +253,7 @@ function zeichne(){
     linie(52,y0,52,y1,2);
     let x=kopf; const offen={}; const silben={}, textEnde={}, strichGesetzt={};
     function setzeStriche(k,v,liste,grenze){
-      const [i]=k.split('/'), y=oben[i]+4*G+38+(v-1)*16;
+      const [i]=k.split('/'), y=oben[i]+4*G+(S.dyn?52:38)+(v-1)*16;
       const frei=liste.filter(p=>p.x-3>(textEnde[k]??-9)&&p.x+3<grenze);
       let wahl=frei.filter(p=>Math.abs(p.on*2-Math.round(p.on*2))<1e-6); // auf den Achteln
       if(!wahl.length&&frei.length)wahl=[frei[0]]; // mindestens ein Strich je Takt
@@ -276,6 +279,22 @@ function zeichne(){
         x+=tw;
         if(T.mi+T.pause===S.takte.length){linie(x-6,y0,x-6,y1);linie(x-1.5,y0,x-1.5,y1,3)}else linie(x,y0,x,y1);
         continue;
+      }
+      if(S.dyn)for(const i of sicht){ // Lautstärkezeichen und Gabeln unter dem System
+        const Mm=S.parts[i].measures[T.mi]||{}, y=oben[i]+4*G, xAt=on=>{
+          if(on>=S.takte[T.mi].len-1e-6)return x+tw-8;
+          const z=T.zeiten.filter(q=>q<=on+1e-6).at(-1);return z==null?x+12*f:X[z]};
+        for(const d of Mm.dyn||[]){
+          const code={p:0xE520,m:0xE521,f:0xE522,r:0xE523,s:0xE524,z:0xE525};
+          el(svg,'text',{x:xAt(d.on)-4,y:y+23,'font-family':'Leland','font-size':26},[...d.text].map(c=>String.fromCodePoint(code[c]||0x20)).join(''));
+        }
+        const ym=y+16, gabel=(x1,x2,art)=>{if(x2-x1<4)return;const o=art==='crescendo';
+          el(svg,'path',{d:`M${x1} ${ym+(o?0:-4)}L${x2} ${ym+(o?-4:0)}M${x1} ${ym+(o?0:4)}L${x2} ${ym+(o?4:0)}`,stroke:'#222','stroke-width':1.1,fill:'none'})};
+        for(const k of Mm.keil||[]){
+          const xk=k.art==='stop'&&k.on<1e-6?xAt(0)-6:xAt(k.on)-(k.art==='stop'?2:-2);
+          if(k.art==='stop'){const o=keilOffen[i];if(o){gabel(o.x,xk,o.art);delete keilOffen[i]}}
+          else keilOffen[i]={x:xk,art:k.art};
+        }
       }
       if(info.fine||info.dacapo)el(svg,'text',{x:info.fine?X[T.zeiten[0]]:x+tw-4,y:info.fine?y0-30:y0-20,'text-anchor':info.fine?'middle':'end','font-size':13,'font-style':'italic','font-weight':700},info.fine?'Fine':'Da capo al Fine');
       if(info.volta){
@@ -344,7 +363,7 @@ function zeichne(){
             }
             for(const l of n.lyrics)laeuft[i+'/'+l.v]=true;
             for(const l of n.lyrics){
-              const ly=y+4*G+38+(l.v-1)*16, k=i+'/'+l.v;
+              const ly=y+4*G+(S.dyn?52:38)+(l.v-1)*16, k=i+'/'+l.v;
               el(svg,'text',{x:cx,y:ly,'font-size':13,'font-family':'Georgia,serif','text-anchor':'middle'},l.text);
               const links=cx-breite(l.text)/2;
               // Striche der Koloratur vor dieser Silbe (höchstens einer pro Achtel)
@@ -374,6 +393,11 @@ function zeichne(){
       if(info.backward){for(const i of sicht)for(const d of [12,20])el(svg,'circle',{cx:x-12,cy:oben[i]+d,r:2});linie(x-6,y0,x-6,y1);linie(x-1.5,y0,x-1.5,y1,3)}
       else if(T.mi===S.takte.length-1){linie(x-6,y0,x-6,y1);linie(x-1.5,y0,x-1.5,y1,3)}
       else linie(x,y0,x,y1);
+    }
+    for(const i in keilOffen){ // Gabel läuft in der nächsten Zeile weiter
+      const o=keilOffen[i],ym=oben[i]+4*G+16,op=o.art==='crescendo';
+      el(svg,'path',{d:`M${o.x} ${ym+(op?0:-4)}L${ende} ${ym+(op?-4:0)}M${o.x} ${ym+(op?0:4)}L${ende} ${ym+(op?4:0)}`,stroke:'#222','stroke-width':1.1,fill:'none'});
+      o.x=kopf+6;
     }
     for(const [fx,fw,mi] of flaechen)el(svg,'rect',{class:'klick',x:fx,y:0,width:fw,height:h}).onclick=()=>springe(mi);
     for(const k in offen){const a=offen[k];const s=a.hoch?1:-1;el(svg,'path',{d:`M${a.x} ${a.y+s*7}q14 ${s*9} 30 ${s*4}`,fill:'none',stroke:'#222'})}
@@ -631,8 +655,8 @@ const kopfhoehe=()=>document.documentElement.style.setProperty('--kopf',document
 addEventListener('resize',kopfhoehe);
 function tempotext(){$('tempotext').textContent=`♩ = ${Math.round(bpm())} (${$('tempo').value} %)`}
 function neuStart(){const lief=spielt;halt();baue();if(lief)start()}
-function lade(xml,tempo,eng){
-  const neu=lies(xml);if(tempo)neu.tempo=tempo;neu.eng=eng;
+function lade(xml,tempo,eng,dyn){
+  const neu=lies(xml);if(tempo)neu.tempo=tempo;neu.eng=eng;neu.dyn=dyn;
   if(S){halt()}
   const alt=S||{};S=neu;S.comp=alt.comp;S.quellen=alt.quellen;aus=[];pos=0;letzteZeile=null;
   S.laut=S.parts.map(p=>p.chor?65:25);
@@ -659,7 +683,7 @@ async function waehle(i){
   try{
     let xml=window.EINGEBETTET?.[st.datei];
     if(!xml){const a=await fetch(st.datei);if(!a.ok)throw Error('Datei nicht gefunden.');xml=await a.text()}
-    lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo,st.eng);
+    lade(xml.replace(/<!DOCTYPE[^>]*>/,''),st.tempo,st.eng,st.dyn);
     if(st.kopf){S.titel=st.kopf;$('titel').textContent=st.kopf}
     S.trillerVorschlag=st.trillerVorschlag||false;
     S.triller=st.triller||{}; // Verzierung je Takt
