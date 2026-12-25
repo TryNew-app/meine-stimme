@@ -266,6 +266,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-x="6.50" default-y="-71.12" relative-y="-30.00">
           <syllabic>end</syllabic>
           <text>den</text>
@@ -280,6 +283,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="4" width="162.72">
@@ -325,6 +331,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-y="-71.12" relative-y="-30.00">
           <syllabic>begin</syllabic>
           <text>Her</text>
@@ -339,6 +348,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="5" width="161.40">
@@ -383,6 +395,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-y="-71.12" relative-y="-30.00">
           <syllabic>begin</syllabic>
           <text>uns</text>
@@ -397,6 +412,9 @@
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       <note default-x="125.77" default-y="-5.00">
         <pitch>
@@ -423,6 +441,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-y="-71.12" relative-y="-30.00">
           <syllabic>begin</syllabic>
           <text>Her</text>
@@ -437,6 +458,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       <note default-x="119.60" default-y="-10.00">
         <pitch>
@@ -990,6 +1014,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="start" placement="below" number="1"/>
+          </notations>
         <lyric number="1" default-x="6.50" default-y="-76.43" relative-y="-30.00">
           <syllabic>end</syllabic>
           <text>den</text>
@@ -1004,6 +1031,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="4" width="162.72">
@@ -1051,6 +1081,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="start" placement="below" number="1"/>
+          </notations>
         <lyric number="1" default-y="-76.43" relative-y="-30.00">
           <syllabic>begin</syllabic>
           <text>Her</text>
@@ -1065,6 +1098,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="5" width="161.40">
@@ -1133,6 +1169,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="start" placement="below" number="1"/>
+          </notations>
         <lyric number="1" default-y="-76.43" relative-y="-30.00">
           <syllabic>begin</syllabic>
           <text>Her</text>
@@ -1147,6 +1186,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       <note default-x="88.08" default-y="-159.57">
         <pitch>
@@ -1471,6 +1513,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="start" placement="below" number="1"/>
+          </notations>
         <lyric number="1" default-y="-76.43" relative-y="-30.00">
           <syllabic>begin</syllabic>
           <text>Jo</text>
@@ -1485,6 +1530,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="14" width="238.55">
@@ -1568,6 +1616,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="start" placement="below" number="1"/>
+          </notations>
         <lyric number="1" default-y="-76.43" relative-y="-30.00">
           <syllabic>middle</syllabic>
           <text>han</text>
@@ -1582,6 +1633,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="16" width="80.72">
@@ -1917,6 +1971,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-x="6.50" default-y="-77.52" relative-y="-30.00">
           <syllabic>end</syllabic>
           <text>res</text>
@@ -1931,6 +1988,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       <direction placement="below">
         <direction-type>
@@ -2151,6 +2211,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-y="-77.52" relative-y="-30.00">
           <syllabic>middle</syllabic>
           <text>han</text>
@@ -2165,6 +2228,9 @@
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       <direction placement="below">
         <direction-type>
@@ -2379,6 +2445,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-y="-69.86" relative-y="-30.00">
           <syllabic>begin</syllabic>
           <text>Lei</text>
@@ -2393,6 +2462,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       <note default-x="70.22" default-y="-439.20">
         <pitch>
@@ -2403,6 +2475,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-x="6.50" default-y="-69.86" relative-y="-30.00">
           <syllabic>end</syllabic>
           <text>den</text>
@@ -2417,6 +2492,9 @@
         <voice>1</voice>
         <type>quarter</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="4" width="162.72">
@@ -2951,6 +3029,9 @@
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <slur type="start" placement="above" number="1"/>
+          </notations>
         <lyric number="1" default-y="-69.86" relative-y="-30.00">
           <syllabic>middle</syllabic>
           <text>han</text>
@@ -2965,6 +3046,9 @@
         <voice>1</voice>
         <type>half</type>
         <stem>down</stem>
+        <notations>
+          <slur type="stop" number="1"/>
+          </notations>
         </note>
       </measure>
     <measure number="16" width="80.72">
