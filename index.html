@@ -95,7 +95,7 @@ const STUECKE=[
   {teil:'Teil 6',titel:'WO 6.59 – Ich steh an deiner Krippen hier',datei:'noten/wo-59.musicxml'},
   {teil:'Teil 6',titel:'WO 6.64 – Nun seid ihr wohl gerochen',datei:'noten/wo-64.musicxml'},
   {werk:'jp',teil:'Freiberger Passion',titel:'1 – Eingangschor',datei:'noten/jp-01.musicxml',tempo:85,dyn:true,kopf:'1. Eingangschor – Das Leiden unsres Herren Jesus Christus nach Johannes (Martin S. Müller)'},
-  {werk:'jp',teil:'Freiberger Passion',titel:'2 – Jesus von Nazareth',datei:'noten/jp-02.musicxml',dyn:true}
+  {werk:'jp',teil:'Freiberger Passion',titel:'2 – Jesus von Nazareth',datei:'noten/jp-02.musicxml',dyn:true,kopf:'2. Chor – Jesus von Nazareth'}
 ];
 const WERKE=[
   {id:'wo',titel:'Weihnachtsoratorium 1 – 6',text:'Johann Sebastian Bach'},
@@ -123,7 +123,7 @@ function lies(xml){
     let name=roh.split('\n')[0].replace(/\.$/,'').trim();
     if(systeme===4&&/^Sopran/.test(name))name=['Soprano','Alto','Tenore','Basso'][system-1];
     name=({Soprano:'Sopran',Alto:'Alt',Tenore:'Tenor',Basso:'Bass'})[name]||name;
-    const chor=/^(Sopran|Alt|Tenor|Bass)( I+)?$/.test(name);
+    const evang=/^Evangelist/.test(name), chor=evang||/^(Sopran|Alt|Tenor|Bass)( I+)?$/.test(name);
     let div=1,clef={sign:'G',line:2,okt:0},fifths=0,zeit=[4,4],tempo=0;
     const measures=[...pe.querySelectorAll(':scope>measure')].map((m,mi)=>{
       let pos=0,max=0,last=0,vorschlag=false; const noten=[]; const M={noten};
@@ -136,6 +136,7 @@ function lies(xml){
           if(cl)clef={sign:t(cl,'sign'),line:+t(cl,'line')||2,okt:+t(cl,'clef-octave-change')||0};
         }else if(c.tagName==='direction'){
           const s=c.querySelector('sound[tempo]'); if(s&&!tempo)tempo=+s.getAttribute('tempo');
+          if(s)(takte[mi]||(takte[mi]={nr:m.getAttribute('number'),len:0})).tempoWert=+s.getAttribute('tempo');
           for(const d of c.querySelectorAll('dynamics>*'))(M.dyn||(M.dyn=[])).push({on:pos,text:d.tagName});
           for(const k of c.querySelectorAll('wedge'))(M.keil||(M.keil=[])).push({on:pos,art:k.getAttribute('type')});
           const w=t(c,'words');
@@ -179,10 +180,24 @@ function lies(xml){
       M.clef=clef;M.fifths=fifths;M.zeit=zeit;
       return M;
     });
-    return {name,chor,roh,measures,tempo};
+    return {name,chor,evang,roh,measures,tempo};
   });
   if(!parts.some(p=>p.chor))parts.forEach(p=>p.chor=true);
-  return {titel:titel||t(doc,'work-title')||t(doc,'movement-title')||'Stück',parts,takte,tempo:parts.find(p=>p.tempo)?.tempo||72};
+  let tempoBasis=0;
+  const ev=parts.findIndex(p=>p.evang);
+  if(ev>=0){ // Evangelist: eigene Zeilen; sein Tempo wird auf das Tempo des Chors umgerechnet
+    takte.forEach((T,mi)=>T.evang=parts[ev].measures[mi].noten.some(n=>!n.rest));
+    let jetzt=0;const tm=takte.map(T=>{if(T.tempoWert)jetzt=T.tempoWert;return jetzt});
+    tempoBasis=tm[takte.findIndex(T=>!T.evang)]||tm[0];
+    takte.forEach((T,mi)=>{
+      const k=tempoBasis/(tm[mi]||tempoBasis);if(Math.abs(k-1)<1e-6)return;
+      T.len*=k;
+      for(const p of parts){const M=p.measures[mi];if(!M)continue;
+        for(const n of M.noten){n.on*=k;n.dur*=k}
+        for(const d of [...(M.dyn||[]),...(M.keil||[])])d.on*=k}
+    });
+  }
+  return {titel:titel||t(doc,'work-title')||t(doc,'movement-title')||'Stück',parts,takte,tempo:tempoBasis||parts.find(p=>p.tempo)?.tempo||72,hatEvang:ev>=0};
 }
 /* ---------- Noten zeichnen ---------- */
 function el(p,tag,a,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;p.appendChild(e);return e}
@@ -202,15 +217,15 @@ const KREUZ=[38,35,39,36,33,37,34], BE=[34,37,33,36,32,35,31];
 function zeichne(){
   const box=$('noten'); box.textContent='';
   const W=Math.max(700,Math.min(1080,box.clientWidth||1060));
-  const sicht=S.parts.map((p,i)=>i).filter(i=>S.sicht[i]);
+  const alleSicht=S.parts.map((p,i)=>i).filter(i=>S.sicht[i]);
   const fif=Math.abs(S.parts[0].measures[0].fifths);
   const kopf=98+fif*9;
   // Spalten je Takt
   const takte=S.takte.map((T,mi)=>{
-    const zeiten=[...new Set(sicht.flatMap(i=>(S.parts[i].measures[mi]?.noten||[]).map(n=>n.on)))].sort((a,b)=>a-b);
+    const zeiten=[...new Set(alleSicht.flatMap(i=>(S.parts[i].measures[mi]?.noten||[]).map(n=>n.on)))].sort((a,b)=>a-b);
     const w=zeiten.map((z,k)=>{
       const d=(zeiten[k+1]??T.len)-z; let m=S.eng?11+15*Math.sqrt(d):22+22*Math.sqrt(d);
-      for(const i of sicht)for(const n of S.parts[i].measures[mi]?.noten||[])if(n.on===z){
+      for(const i of alleSicht)for(const n of S.parts[i].measures[mi]?.noten||[])if(n.on===z){
         for(const l of n.lyrics)m=Math.max(m,breite(l.text)+(S.eng?7:12));
         if(n.acc)m+=4;
       }
@@ -219,7 +234,7 @@ function zeichne(){
     return {mi,zeiten,w,breite:w.reduce((a,b)=>a+b,0)+18};
   });
   // lange Pausen zusammenfassen
-  const still=mi=>sicht.every(i=>(S.parts[i].measures[mi]?.noten||[]).every(n=>n.rest));
+  const still=mi=>alleSicht.every(i=>(S.parts[i].measures[mi]?.noten||[]).every(n=>n.rest));
   const einfach=mi=>{const i=S.takte[mi];return still(mi)&&!i.forward&&!i.backward&&!i.volta&&!i.fine&&!i.dacapo};
   const spalten=[];
   for(let mi=0;mi<takte.length;){
@@ -229,11 +244,14 @@ function zeichne(){
     else spalten.push(takte[mi++]);
   }
   const zeilen=[[]]; let summe=0;
-  for(const T of spalten){ if(summe+T.breite>W-kopf&&zeilen.at(-1).length){zeilen.push([]);summe=0} zeilen.at(-1).push(T);summe+=T.breite }
+  for(const T of spalten){ const wechsel=S.hatEvang&&zeilen.at(-1).length&&!!S.takte[T.mi].evang!==!!S.takte[zeilen.at(-1)[0].mi].evang;
+    if((summe+T.breite>W-kopf||wechsel)&&zeilen.at(-1).length){zeilen.push([]);summe=0} zeilen.at(-1).push(T);summe+=T.breite }
   S.marken=[];S.lagen=[];S.balken=null;
   const keilOffen={}; // geöffnete Gabeln je Stimme
   const laeuft={}; // Stimme/Strophe, deren Silbe noch gesungen wird
   zeilen.forEach((zeile,zi)=>{
+    // Evangelist und Chor stehen nie zusammen in einer Zeile
+    const sicht=alleSicht.filter(i=>!S.hatEvang||!!S.parts[i].evang===!!S.takte[zeile[0].mi].evang);
     const verse=i=>Math.max(1,...zeile.flatMap(T=>(S.parts[i].measures[T.mi]?.noten||[]).flatMap(n=>n.lyrics.map(l=>l.v))));
     let h=zeile.some(T=>S.takte[T.mi].fine)?52:34; const oben={};
     for(const i of sicht){oben[i]=h; h+=4*G+(S.dyn?52:38)+verse(i)*16+16}
@@ -630,7 +648,7 @@ function verstaerkung(p,wert){
 }
 function pegel(){S.parts.forEach((p,i)=>{if(aus[i])aus[i].gain.value=verstaerkung(p,S.laut[i])});
   const b=S.parts.findIndex(p=>!p.chor);if(aus.solo&&b>=0)aus.solo.gain.value=verstaerkung(S.parts[b],S.laut[b])}
-const chorIdx=()=>S.parts.map((p,i)=>i).filter(i=>S.parts[i].chor);
+const chorIdx=()=>S.parts.map((p,i)=>i).filter(i=>S.parts[i].chor&&!S.parts[i].evang);
 function stimmen(){
   const z=$('stimmen');z.textContent='';
   const h=document.createElement('h2');h.textContent='Meine Stimme';z.append(h);
@@ -645,7 +663,7 @@ function stimmen(){
     const b=document.createElement('button');b.textContent=S.parts[i].name;b.className=S.meine===i?'an':'';
     b.onclick=()=>{
       S.meine=S.meine===i?null:i;
-      S.laut=S.parts.map((p,k)=>S.meine==null?50:(k===S.meine?67:33));
+      S.laut=S.parts.map((p,k)=>S.meine==null||p.evang?50:(k===S.meine?67:33));
       stimmen();pegel();markiere();
     };
     regler(S.parts[i].name,b,S.laut[i],v=>S.laut[i]=v);

@@ -1,4 +1,5 @@
-<?xml version='1.0' encoding='UTF-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 3.1 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">
 <score-partwise version="3.1">
   <work>
     <work-title>1. Eingangschor</work-title>
@@ -8,11 +9,11 @@
     <encoding>
       <software>MuseScore 3.6.2</software>
       <encoding-date>2026-12-25</encoding-date>
-      <supports element="accidental" type="yes" />
-      <supports element="beam" type="yes" />
-      <supports element="print" attribute="new-page" type="no" />
-      <supports element="print" attribute="new-system" type="no" />
-      <supports element="stem" type="yes" />
+      <supports element="accidental" type="yes"/>
+      <supports element="beam" type="yes"/>
+      <supports element="print" attribute="new-page" type="no"/>
+      <supports element="print" attribute="new-system" type="no"/>
+      <supports element="stem" type="yes"/>
       </encoding>
     </identification>
   <defaults>
@@ -36,10 +37,24 @@
         <bottom-margin>85.7143</bottom-margin>
         </page-margins>
       </page-layout>
-    <word-font font-family="Edwin" font-size="10" />
-    <lyric-font font-family="Edwin" font-size="10" />
+    <word-font font-family="Edwin" font-size="10"/>
+    <lyric-font font-family="Edwin" font-size="10"/>
     </defaults>
   <part-list>
+    <score-part id="P1">
+      <part-name>Evangelist</part-name>
+      <part-abbreviation>E.</part-abbreviation>
+      <score-instrument id="P1-I1">
+        <instrument-name>Tenor</instrument-name>
+        </score-instrument>
+      <midi-device id="P1-I1" port="1"></midi-device>
+      <midi-instrument id="P1-I1">
+        <midi-channel>5</midi-channel>
+        <midi-program>1</midi-program>
+        <volume>78.7402</volume>
+        <pan>0</pan>
+        </midi-instrument>
+      </score-part>
     <part-group type="start" number="1">
       <group-symbol>bracket</group-symbol>
       </part-group>
@@ -49,7 +64,7 @@
       <score-instrument id="P2-I1">
         <instrument-name>Soprano</instrument-name>
         </score-instrument>
-      <midi-device id="P2-I1" port="1" />
+      <midi-device id="P2-I1" port="1"></midi-device>
       <midi-instrument id="P2-I1">
         <midi-channel>1</midi-channel>
         <midi-program>1</midi-program>
@@ -63,7 +78,7 @@
       <score-instrument id="P3-I1">
         <instrument-name>Alto</instrument-name>
         </score-instrument>
-      <midi-device id="P3-I1" port="1" />
+      <midi-device id="P3-I1" port="1"></midi-device>
       <midi-instrument id="P3-I1">
         <midi-channel>2</midi-channel>
         <midi-program>1</midi-program>
@@ -77,7 +92,7 @@
       <score-instrument id="P4-I1">
         <instrument-name>Tenor</instrument-name>
         </score-instrument>
-      <midi-device id="P4-I1" port="1" />
+      <midi-device id="P4-I1" port="1"></midi-device>
       <midi-instrument id="P4-I1">
         <midi-channel>3</midi-channel>
         <midi-program>1</midi-program>
@@ -91,7 +106,7 @@
       <score-instrument id="P5-I1">
         <instrument-name>Bass</instrument-name>
         </score-instrument>
-      <midi-device id="P5-I1" port="1" />
+      <midi-device id="P5-I1" port="1"></midi-device>
       <midi-instrument id="P5-I1">
         <midi-channel>4</midi-channel>
         <midi-program>1</midi-program>
@@ -99,11 +114,205 @@
         <pan>0</pan>
         </midi-instrument>
       </score-part>
-    <part-group type="stop" number="1" />
+    <part-group type="stop" number="1"/>
     </part-list>
+  <part id="P1">
+    <measure number="0" implicit="yes" width="123.99">
+      <print>
+        <system-layout>
+          <system-margins>
+            <left-margin>115.83</left-margin>
+            <right-margin>-1513.99</right-margin>
+            </system-margins>
+          <top-system-distance>70.00</top-system-distance>
+          </system-layout>
+        </print>
+      <attributes>
+        <divisions>4</divisions>
+        <key>
+          <fifths>0</fifths>
+          </key>
+        <time>
+          <beats>4</beats>
+          <beat-type>4</beat-type>
+          </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+          <clef-octave-change>-1</clef-octave-change>
+          </clef>
+        </attributes>
+      <direction placement="above">
+        <direction-type>
+          <metronome parentheses="no" default-x="-37.68" relative-y="20.00">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>120</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="120"/>
+        </direction>
+      <note default-x="83.49" default-y="-40.00">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+          </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-x="6.50" default-y="-45.32" relative-y="-30.00">
+          <syllabic>single</syllabic>
+          <text>Sie</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="1" width="194.87">
+      <note default-x="23.07" default-y="-35.00">
+        <pitch>
+          <step>F</step>
+          <octave>3</octave>
+          </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-x="6.50" default-y="-45.32" relative-y="-30.00">
+          <syllabic>begin</syllabic>
+          <text>ant</text>
+          </lyric>
+        </note>
+      <note default-x="65.57" default-y="-30.00">
+        <pitch>
+          <step>G</step>
+          <octave>3</octave>
+          </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-x="6.50" default-y="-45.32" relative-y="-30.00">
+          <syllabic>middle</syllabic>
+          <text>wor</text>
+          </lyric>
+        </note>
+      <note default-x="108.07" default-y="-35.00">
+        <pitch>
+          <step>F</step>
+          <octave>3</octave>
+          </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-x="6.50" default-y="-45.32" relative-y="-30.00">
+          <syllabic>middle</syllabic>
+          <text>te</text>
+          </lyric>
+        </note>
+      <note default-x="150.57" default-y="-40.00">
+        <pitch>
+          <step>E</step>
+          <octave>3</octave>
+          </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <stem>up</stem>
+        <lyric number="1" default-x="6.50" default-y="-45.32" relative-y="-30.00">
+          <syllabic>end</syllabic>
+          <text>ten</text>
+          </lyric>
+        </note>
+      </measure>
+    <measure number="2" width="88.03">
+      <note default-x="25.14" default-y="-45.00">
+        <pitch>
+          <step>D</step>
+          <octave>3</octave>
+          </pitch>
+        <duration>16</duration>
+        <voice>1</voice>
+        <type>whole</type>
+        <lyric number="1" default-x="7.75" default-y="-45.32" relative-y="-30.00">
+          <syllabic>single</syllabic>
+          <text>ihm:</text>
+          </lyric>
+        </note>
+      <barline location="right">
+        <bar-style>light-light</bar-style>
+        </barline>
+      </measure>
+    <measure number="3" width="282.11">
+      <direction placement="above">
+        <direction-type>
+          <metronome parentheses="no" relative-y="20.00">
+            <beat-unit>quarter</beat-unit>
+            <per-minute>80</per-minute>
+            </metronome>
+          </direction-type>
+        <sound tempo="80"/>
+        </direction>
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="4" width="282.11">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="5" width="317.14">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="6" width="361.81">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="7" width="359.46">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="8" width="328.28">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="9" width="88.94">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      <barline location="right">
+        <bar-style>light-heavy</bar-style>
+        </barline>
+      </measure>
+    </part>
   <part id="P2">
-    <measure number="1" width="282.11">
-      <attributes><divisions>4</divisions>
+    <measure number="0" implicit="yes" width="123.99">
+      <print>
+        <staff-layout number="1">
+          <staff-distance>61.27</staff-distance>
+          </staff-layout>
+        </print>
+      <attributes>
+        <divisions>4</divisions>
         <key>
           <fifths>0</fifths>
           </key>
@@ -115,22 +324,48 @@
           <sign>G</sign>
           <line>2</line>
           </clef>
-        </attributes><direction><direction-type><words>2. Chor – Jesus von Nazareth</words></direction-type><sound tempo="80" /></direction><note>
-        <rest measure="yes" />
+        </attributes>
+      <note>
+        <rest/>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        </note>
+      </measure>
+    <measure number="1" width="194.87">
+      <note>
+        <rest measure="yes"/>
         <duration>16</duration>
         <voice>1</voice>
         </note>
       </measure>
-    <measure number="2" width="282.11">
+    <measure number="2" width="88.03">
       <note>
-        <rest measure="yes" />
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      <barline location="right">
+        <bar-style>light-light</bar-style>
+        </barline>
+      </measure>
+    <measure number="3" width="282.11">
+      <note>
+        <rest measure="yes"/>
         <duration>16</duration>
         <voice>1</voice>
         </note>
       </measure>
-    <measure number="3" width="317.14">
+    <measure number="4" width="282.11">
       <note>
-        <rest />
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="5" width="317.14">
+      <note>
+        <rest/>
         <duration>8</duration>
         <voice>1</voice>
         <type>half</type>
@@ -138,10 +373,10 @@
       <direction placement="below">
         <direction-type>
           <dynamics default-x="6.50" default-y="-40.00" relative-y="-25.00">
-            <mf />
+            <mf/>
             </dynamics>
           </direction-type>
-        <sound dynamics="88.89" />
+        <sound dynamics="88.89"/>
         </direction>
       <note default-x="152.15" default-y="-131.27">
         <pitch>
@@ -188,7 +423,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="4" width="361.81">
+    <measure number="6" width="361.81">
       <note default-x="21.66" default-y="-126.27">
         <pitch>
           <step>A</step>
@@ -197,7 +432,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-67.98" relative-y="-30.00">
@@ -264,7 +499,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="5" width="359.46">
+    <measure number="7" width="359.46">
       <note default-x="19.32" default-y="-111.27">
         <pitch>
           <step>D</step>
@@ -317,7 +552,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-67.98" relative-y="-30.00">
@@ -356,7 +591,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="6" width="328.28">
+    <measure number="8" width="328.28">
       <note default-x="19.32" default-y="-121.27">
         <pitch>
           <step>B</step>
@@ -415,7 +650,7 @@
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <slur type="start" placement="below" number="1" />
+          <slur type="start" placement="below" number="1"/>
           </notations>
         <lyric number="1" default-y="-67.98" relative-y="-30.00">
           <syllabic>begin</syllabic>
@@ -433,7 +668,7 @@
         <stem>up</stem>
         <beam number="1">end</beam>
         <notations>
-          <slur type="stop" number="1" />
+          <slur type="stop" number="1"/>
           </notations>
         </note>
       <note default-x="251.49" default-y="-131.27">
@@ -451,7 +686,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="7" width="88.94">
+    <measure number="9" width="88.94">
       <note default-x="26.70" default-y="-126.27">
         <pitch>
           <step>A</step>
@@ -467,7 +702,7 @@
           </lyric>
         </note>
       <note>
-        <rest />
+        <rest/>
         <duration>8</duration>
         <voice>1</voice>
         <type>half</type>
@@ -478,8 +713,14 @@
       </measure>
     </part>
   <part id="P3">
-    <measure number="1" width="282.11">
-      <attributes><divisions>4</divisions>
+    <measure number="0" implicit="yes" width="123.99">
+      <print>
+        <staff-layout number="1">
+          <staff-distance>91.43</staff-distance>
+          </staff-layout>
+        </print>
+      <attributes>
+        <divisions>4</divisions>
         <key>
           <fifths>0</fifths>
           </key>
@@ -491,27 +732,53 @@
           <sign>G</sign>
           <line>2</line>
           </clef>
-        </attributes><note>
-        <rest measure="yes" />
-        <duration>16</duration>
-        <voice>1</voice>
-        </note>
-      </measure>
-    <measure number="2" width="282.11">
+        </attributes>
       <note>
-        <rest measure="yes" />
+        <rest/>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        </note>
+      </measure>
+    <measure number="1" width="194.87">
+      <note>
+        <rest measure="yes"/>
         <duration>16</duration>
         <voice>1</voice>
         </note>
       </measure>
-    <measure number="3" width="317.14">
+    <measure number="2" width="88.03">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      <barline location="right">
+        <bar-style>light-light</bar-style>
+        </barline>
+      </measure>
+    <measure number="3" width="282.11">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="4" width="282.11">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="5" width="317.14">
       <direction placement="below">
         <direction-type>
           <dynamics default-x="6.50" default-y="-48.14" relative-y="-25.00">
-            <mf />
+            <mf/>
             </dynamics>
           </direction-type>
-        <sound dynamics="88.89" />
+        <sound dynamics="88.89"/>
         </direction>
       <note default-x="19.32" default-y="-277.70">
         <pitch>
@@ -565,7 +832,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-76.12" relative-y="-30.00">
@@ -604,7 +871,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="4" width="361.81">
+    <measure number="6" width="361.81">
       <note default-x="21.66" default-y="-277.70">
         <pitch>
           <step>D</step>
@@ -678,7 +945,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="5" width="359.46">
+    <measure number="7" width="359.46">
       <note default-x="19.32" default-y="-267.70">
         <pitch>
           <step>F</step>
@@ -687,7 +954,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-76.12" relative-y="-30.00">
@@ -770,7 +1037,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="6" width="328.28">
+    <measure number="8" width="328.28">
       <note default-x="19.32" default-y="-257.70">
         <pitch>
           <step>A</step>
@@ -779,7 +1046,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-76.12" relative-y="-30.00">
@@ -862,7 +1129,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="7" width="88.94">
+    <measure number="9" width="88.94">
       <note default-x="26.70" default-y="-277.70">
         <pitch>
           <step>D</step>
@@ -878,7 +1145,7 @@
           </lyric>
         </note>
       <note>
-        <rest />
+        <rest/>
         <duration>8</duration>
         <voice>1</voice>
         <type>half</type>
@@ -889,8 +1156,14 @@
       </measure>
     </part>
   <part id="P4">
-    <measure number="1" width="282.11">
-      <attributes><divisions>4</divisions>
+    <measure number="0" implicit="yes" width="123.99">
+      <print>
+        <staff-layout number="1">
+          <staff-distance>105.80</staff-distance>
+          </staff-layout>
+        </print>
+      <attributes>
+        <divisions>4</divisions>
         <key>
           <fifths>0</fifths>
           </key>
@@ -903,13 +1176,39 @@
           <line>2</line>
           <clef-octave-change>-1</clef-octave-change>
           </clef>
-        </attributes><direction placement="below">
+        </attributes>
+      <note>
+        <rest/>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        </note>
+      </measure>
+    <measure number="1" width="194.87">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="2" width="88.03">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      <barline location="right">
+        <bar-style>light-light</bar-style>
+        </barline>
+      </measure>
+    <measure number="3" width="282.11">
+      <direction placement="below">
         <direction-type>
           <dynamics default-x="6.50" default-y="-48.14" relative-y="-25.00">
-            <mf />
+            <mf/>
             </dynamics>
           </direction-type>
-        <sound dynamics="88.89" />
+        <sound dynamics="88.89"/>
         </direction>
       <note default-x="18.23" default-y="-423.51">
         <pitch>
@@ -963,7 +1262,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-76.12" relative-y="-30.00">
@@ -1002,7 +1301,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="2" width="282.11">
+    <measure number="4" width="282.11">
       <note default-x="18.23" default-y="-403.51">
         <pitch>
           <step>A</step>
@@ -1055,7 +1354,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-76.12" relative-y="-30.00">
@@ -1094,7 +1393,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="3" width="317.14">
+    <measure number="5" width="317.14">
       <note default-x="19.32" default-y="-398.51">
         <pitch>
           <step>B</step>
@@ -1152,7 +1451,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-76.12" relative-y="-30.00">
@@ -1193,7 +1492,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="4" width="361.81">
+    <measure number="6" width="361.81">
       <note default-x="21.66" default-y="-403.51">
         <pitch>
           <step>A</step>
@@ -1246,7 +1545,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-76.12" relative-y="-30.00">
@@ -1285,7 +1584,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="5" width="359.46">
+    <measure number="7" width="359.46">
       <note default-x="19.32" default-y="-403.51">
         <pitch>
           <step>A</step>
@@ -1343,7 +1642,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="6" width="328.28">
+    <measure number="8" width="328.28">
       <note default-x="19.32" default-y="-388.51">
         <pitch>
           <step>D</step>
@@ -1421,7 +1720,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="7" width="88.94">
+    <measure number="9" width="88.94">
       <note default-x="26.70" default-y="-403.51">
         <pitch>
           <step>A</step>
@@ -1437,7 +1736,7 @@
           </lyric>
         </note>
       <note>
-        <rest />
+        <rest/>
         <duration>8</duration>
         <voice>1</voice>
         <type>half</type>
@@ -1448,8 +1747,14 @@
       </measure>
     </part>
   <part id="P5">
-    <measure number="1" width="282.11">
-      <attributes><divisions>4</divisions>
+    <measure number="0" implicit="yes" width="123.99">
+      <print>
+        <staff-layout number="1">
+          <staff-distance>107.74</staff-distance>
+          </staff-layout>
+        </print>
+      <attributes>
+        <divisions>4</divisions>
         <key>
           <fifths>0</fifths>
           </key>
@@ -1461,13 +1766,39 @@
           <sign>F</sign>
           <line>4</line>
           </clef>
-        </attributes><direction placement="below">
+        </attributes>
+      <note>
+        <rest/>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        </note>
+      </measure>
+    <measure number="1" width="194.87">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      </measure>
+    <measure number="2" width="88.03">
+      <note>
+        <rest measure="yes"/>
+        <duration>16</duration>
+        <voice>1</voice>
+        </note>
+      <barline location="right">
+        <bar-style>light-light</bar-style>
+        </barline>
+      </measure>
+    <measure number="3" width="282.11">
+      <direction placement="below">
         <direction-type>
           <dynamics default-x="3.25" default-y="-50.24" relative-y="-25.00">
-            <mf />
+            <mf/>
             </dynamics>
           </direction-type>
-        <sound dynamics="88.89" />
+        <sound dynamics="88.89"/>
         </direction>
       <note default-x="18.23" default-y="-546.25">
         <pitch>
@@ -1521,7 +1852,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-78.22" relative-y="-30.00">
@@ -1560,7 +1891,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="2" width="282.11">
+    <measure number="4" width="282.11">
       <note default-x="18.23" default-y="-546.25">
         <pitch>
           <step>D</step>
@@ -1613,7 +1944,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-78.22" relative-y="-30.00">
@@ -1652,7 +1983,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="3" width="317.14">
+    <measure number="5" width="317.14">
       <note default-x="19.32" default-y="-546.25">
         <pitch>
           <step>D</step>
@@ -1705,7 +2036,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>down</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-78.22" relative-y="-30.00">
@@ -1744,7 +2075,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="4" width="361.81">
+    <measure number="6" width="361.81">
       <note default-x="21.66" default-y="-546.25">
         <pitch>
           <step>D</step>
@@ -1818,7 +2149,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="5" width="359.46">
+    <measure number="7" width="359.46">
       <note default-x="19.32" default-y="-556.25">
         <pitch>
           <step>B</step>
@@ -1828,7 +2159,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <accidental>flat</accidental>
         <stem>up</stem>
         <beam number="1">begin</beam>
@@ -1916,7 +2247,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="6" width="328.28">
+    <measure number="8" width="328.28">
       <note default-x="19.32" default-y="-566.25">
         <pitch>
           <step>G</step>
@@ -1925,7 +2256,7 @@
         <duration>3</duration>
         <voice>1</voice>
         <type>eighth</type>
-        <dot />
+        <dot/>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <lyric number="1" default-x="6.50" default-y="-78.22" relative-y="-30.00">
@@ -1955,12 +2286,12 @@
           <octave>2</octave>
           </pitch>
         <duration>4</duration>
-        <tie type="start" />
+        <tie type="start"/>
         <voice>1</voice>
         <type>quarter</type>
         <stem>up</stem>
         <notations>
-          <tied type="start" />
+          <tied type="start"/>
           </notations>
         <lyric number="1" default-x="9.12" default-y="-78.22" relative-y="-30.00">
           <syllabic>end</syllabic>
@@ -1973,13 +2304,13 @@
           <octave>2</octave>
           </pitch>
         <duration>2</duration>
-        <tie type="stop" />
+        <tie type="stop"/>
         <voice>1</voice>
         <type>eighth</type>
         <stem>up</stem>
         <beam number="1">begin</beam>
         <notations>
-          <tied type="stop" />
+          <tied type="stop"/>
           </notations>
         </note>
       <note default-x="214.00" default-y="-546.25">
@@ -2028,7 +2359,7 @@
           </lyric>
         </note>
       </measure>
-    <measure number="7" width="88.94">
+    <measure number="9" width="88.94">
       <note default-x="26.70" default-y="-546.25">
         <pitch>
           <step>D</step>
@@ -2044,7 +2375,7 @@
           </lyric>
         </note>
       <note>
-        <rest />
+        <rest/>
         <duration>8</duration>
         <voice>1</voice>
         <type>half</type>
